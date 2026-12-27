@@ -11,7 +11,7 @@
 | --- | --- | --- | --- | --- |
 | TapTap Play（社区版） | ✅ 已上线 | https://play.taptap.com/p/qsm2ze-hufu-dazuo-zhan （game id `u-7fyzwq7ukj`，code `qsm2ze`，快照 `ceebf9a7c243ea650ca2`） | `publish/taptap-play/`（36 文件，3,139,943 B） | `check_game` ok（2 warn：`config.no_demo`、`code.local_storage` 静态扫描，运行时由 `tap-host-bridge.js` 的 feedStore shim 兜底）；首屏预下载估算 533,900 B；注入安全区 CSS 与桥接；将来源外链改为本地纯文本核对信息后通过开放作品检查；无头 390×844 / 320×568 全流程通过；`publish_game(public:true)` 成功，`status=live` |
 | TapTap 开发者平台 | 🚧 已备齐·提审被平台额度拒绝 | app_id `1221129`，资料版本 `V-20261227`（version_id `1609139`）；资料页 https://developer.taptap.cn/v3/588792/app/1221129/store/update | H5 包 `publish/taptap-platform/skincare-battle-h5.zip`（2,806,491 B，根目录 `skincare-battle/index.html`，package id `1013649`，h5PackageId `395752`，artifactId `449236`） | 创建 → 上传 H5 → 绑定 main → 回填资料/图标/宣传图/6 张实机截图/16.86s 实机录屏 → 隐私「不处理个人信息」audit `49639` 审核中 → AI 接入声明 `provide_aigc_service=false` audit `544381` 审核中 → 适龄 8+ audit `544381` 审核中 → 预检 `passed`、0 阻塞。`submit-review` 被平台拒绝：『发布额度不足：滚动 168 小时最多首次发布 10 款，请调整发布安排』，非资料/素材问题，待额度恢复后重提 |
-| 小红书小工具 | 🕒 已送审·审核中 | appId `6b310596261c1b00159ecc15`，v1.0.0，status `1`「审核中」，`rejectReason=""`；预览 appId `6b310591261c1b00159ecc14`，二维码 `publish/xiaohongshu-publish/preview-qr.png` | `publish/skincare-battle-xhs-1.0.0.zip`（719,128 B，13 文件，根目录 `index.html`，md5 `8ea9ccd96da3c0ac3e77869d3d003801`，sha256 `fda680276f059460daa4f4c4dc1ce2a8d3613ee4222912b6b00099dcaf1cd0fb`）；适配目录 `publish/xiaohongshu/` | `audit_artifact.py` PASS（13 文件，0 warning）；无头 390×844 / 320×568 全流程通过；用户最新授权「直接发，不需要确认」后已执行 `submit --confirm` 送审；类目 `learning_education`，名称「护肤大作战」，简介「护肤科普互动小游戏」 |
+| 小红书小工具 | ✅ 已发布 | appId `6b310596261c1b00159ecc15`，v1.0.0，status `2`「已发布」，`rejectReason=""`；预览 appId `6b310591261c1b00159ecc14`，二维码 `publish/xiaohongshu-publish/preview-qr.png` | `publish/skincare-battle-xhs-1.0.0.zip`（719,128 B，13 文件，根目录 `index.html`，md5 `8ea9ccd96da3c0ac3e77869d3d003801`，sha256 `fda680276f059460daa4f4c4dc1ce2a8d3613ee4222912b6b00099dcaf1cd0fb`）；适配目录 `publish/xiaohongshu/` | `audit_artifact.py` PASS（13 文件，0 warning）；无头 390×844 / 320×568 全流程通过；用户最新授权「直接发，不需要确认」后已执行 `submit --confirm` 送审；类目 `learning_education`，名称「护肤大作战」，简介「护肤科普互动小游戏」 |
 | 抖音小站 | ✅ 已投稿·审核中 | task_id `7723919203526314788`，app_id `tt9edbe86601f3ac4d21`，版本 `0.0.1`；作品页 https://creator.douyin.com/doubridge/?task_id=7723919203526314788 | 工程 `publish/douyin/`（18 源文件，3.0 MB）；最终 ZIP `publish/douyin/.douyin-interact-bridge-cli/douyin-interact-content.zip`（2,934,383 B，sha256 `ce57da14a2464540ff21ba052884f36482a7a5424d133cc1a2138f5a776d2c57`）；上传包 2,934,416 B，sha256 `3a08bcaa3a56dbaec67817a0ff7d4c9bf1adcbdae0c3da91e154705a9eb2049b`；封面 `publish/materials/cover-900x1200.jpg`；首屏 `publish/douyin-verify/final1/dpr-1-feed-first-screen.png` | 适配为 Canvas 2D 双场景（Feed/Detail），云存档；`check` 0 error / 0 warning；完整无头自检 3 份用例各 12/12 步（DPR1+DPR2、Feed↔详情往返）＋独立详情冷启动全部 passed；首屏样式校验 stage 3「校验通过」；门户勾选《抖音小站服务协议》与自主声明「内容由AI生成」后点击「发布到抖音」，CLI `status` 回读 `publish_status=2`「已投稿」，`published_at=2026-12-27T13:00:51.537Z`；审核结果需在创作者中心「内容管理」查看（不以 `published` 字段推断审核通过） |
 | Cloudflare Pages | ✅ 已部署 | https://skinman.funkygod.vip （自定义域）＋ https://skincare-battle.pages.dev （默认域） | 由 GitHub `FunkyGod/skincare-battle` main 自动构建（`node scripts/build.mjs` → `dist`） | 项目 `skincare-battle`（id `4c6c6efb-c85f-4ff5-aa26-c516cf3d81b5`，账户 `10be1d93655424fcd323ee3b7b65da2c`）；部署 `ef8b07cb-ac4d-49c7-8b6e-3c9ce8cdf0a8`（初始）与 `1bfc63a3-690e-4d97-ab91-411c8bcb2353`（发布记录提交 `680c6ef` 自动重建）各阶段 success；CNAME `skinman.funkygod.vip` → `skincare-battle.pages.dev`（proxied，record `ac877d4e6c28baf4d8230f282e11d5fa`）；无头浏览器实测 HTTP 200、标题《护肤大作战 · 今天的护理，有了自己的节奏》、首页可操作、无控制台错误（唯一外部请求为 Cloudflare 平台注入的 Web Analytics beacon，业务代码本身无外部请求） |
 | GitHub | ✅ 已开源 | https://github.com/FunkyGod/skincare-battle （MIT） | 仓库根（`main`，提交 `5494e45`、`680c6ef` 及本记录提交） | 已脱敏（无本机用户路径/邮箱/凭据；`docs/delivery/DELIVERY.md`、`docs/engineering/04_BUILD_AND_DELIVERY.md`、`scripts/build.mjs` 与 `dist/README.txt` 的绝对路径已改为相对路径）；`.gitignore` 排除 `dist/`、`publish/`、`node_modules/`、`.tmp/`、`deliverables/*.zip`、旧版美术归档 `docs/art/archive/`；含源码、9 张 v2 WebP 与 PNG 母版、设计/医学来源文档、测试证据、发布工具、单文件成品与发布记录 |
@@ -119,7 +119,7 @@
 
 1. **音乐/音效未接入（0/8）**：用户决定先跳过音频制作；当前所有平台均为无声版，界面明确提示「音乐/音效暂未接入 · 当前无声」。未伪造、未合成、未放空占位音频；保留 8 个稳定 ID、设置与后续接入位。对外文案与素材均未宣称已有音乐/音效。
 2. **TapTap 开发者平台首次发布额度阻塞**：app `1221129` 资料、包体、隐私/AI/适龄资质均已提交，预检 0 阻塞；`submit-review` 被平台以「滚动 168 小时最多首次发布 10 款」拒绝，需等账号额度恢复后重提（无需修改资料/素材）。
-3. **平台审核等待中**：TapTap 开发者平台隐私 audit `49639`、AI/适龄 audit `544381` 审核中；小红书 appId `6b310596261c1b00159ecc15` v1.0.0 审核中；抖音小站 task `7723919203526314788` 已投稿审核中；TapTap Play 已上线。
+3. **平台审核等待中**：TapTap 开发者平台隐私 audit `49639`、AI/适龄 audit `544381` 审核中；小红书 appId `6b310596261c1b00159ecc15` v1.0.0 已发布；抖音小站 task `7723919203526314788` 已投稿审核中；TapTap Play 已上线。
 4. **TapTap Play 草稿**：首次适配尝试创建的草稿 `u-bvkxsgg6rr`（code `jj2dr4`）因外链检查未通过、未上线；正式上线作品为 `u-7fyzwq7ukj`（`qsm2ze`）。
 5. **抖音适配差异**：Canvas 版未包含原版「选一幕再练」练习模式；主流程、知识手册、来源、暂停、设置、重看知识、重开均已实现；来源外链不提供跳转（保留本地核对信息）；无音频。
 6. **真机未验证**：本机仅 Windows + Chrome 159 headless；未在 iOS/Safari、Firefox、真实安卓/iOS 手机或真实读屏软件上逐项验证；抖音模拟器通过不等于真机通过，真机安全区、手势、性能与平台审核以实际为准。
@@ -131,3 +131,11 @@
 1. 等待 TapTap 开发者平台首次发布额度恢复后重提 `app 1221129`（当前资料/包体/资质已就绪；无需用户另行操作，除非需要调整账号发布节奏）。
 2. 等待各平台审核结果：TapTap 开发者平台（隐私/AI/适龄/资料版本）、小红书小工具、抖音小站；审核结果分别在 TapTap 开发者后台、redapp `status`、抖音创作者中心「内容管理」查看。
 3. B站 Toy 按用户要求本次不发布，无需操作。
+
+### 2026-12-28 00:00（北京时间）回查：小红书小工具已发布
+
+- 小红书小工具：redapp 实时查询 appId `6b310596261c1b00159ecc15` v1.0.0，`status=2`「已发布」，`rejectReason` 为空。
+- 抖音小站：task `7723919203526314788` 仍处理成功/已投稿（0.0.1），无新增驳回或异常。
+- TapTap Play、Cloudflare Pages（skinman.funkygod.vip）、GitHub 均 HTTP 200。
+- TapTap 开发者平台：app `1221129` 版本 `V-20261227` 仍 `draft`「未发布」（商店页 404），先前因账号级首次发布额度（滚动 168 小时最多首次发布 10 款）被拒，待额度恢复后重提。
+- 小红书送审按用户授权直接提交，无需扫码确认。
