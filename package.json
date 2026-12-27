@@ -1,0 +1,16 @@
+{
+  "name": "skincare-battle-h5",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "《护肤大作战》中文竖屏护肤科普 H5（静态构建、无后端、无运行时依赖）",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs dist 4173",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

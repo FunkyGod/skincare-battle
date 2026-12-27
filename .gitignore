@@ -1,0 +1,16 @@
+# 依赖与本地临时产物
+node_modules/
+.tmp/
+*.log
+
+# 构建产物与发布适配产物（由脚本重建；不进入公开仓库）
+dist/
+publish/
+deliverables/*.zip
+
+# 旧版美术归档不公开、不进入发布包
+docs/art/archive/
+
+# 系统文件
+.DS_Store
+Thumbs.db

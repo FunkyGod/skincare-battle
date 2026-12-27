@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "artRevision": "v2-2026-12-27-1646",
+  "styleDecision": "ghibli-hand-drawn-anime",
+  "approvedGoldenSample": "docs/art/masters/cover.png",
+  "oldArtExcluded": true,
+  "sourceDocs": [
+    {
+      "path": "docs/art/ASSET_LIST.md",
+      "sha256": "90ec1f56d998c78cd1a6fed7529b99cfd89381a37e4f8f949d090d895744342e",
+      "date": "2026-12-27"
+    },
+    {
+      "path": "docs/art/PROMPTS.md",
+      "sha256": "c3141ea1fa3f99fa68e785b03ba2d0702cfed9dee3a4b0b45a3e43e55cfd7c5b",
+      "date": "2026-12-27"
+    }
+  ],
+  "assets": [
+    {
+      "id": "COVER",
+      "path": "assets/art/cover.webp",
+      "mime": "image/webp",
+      "width": 941,
+      "height": 1672,
+      "bytes": 362612,
+      "sha256": "ebbcc119ceb9dfd12b7b0217a1adf29df0ab7f561fbb3cff98bbd4d3b2d728a7",
+      "alt": "林澈用指尖把少量面霜点在自己脸颊上，戴圆框眼镜的沈知夏与他相视而笑。窗边树影斑驳，远处轮渡驶过黄浦江。",
+      "usedBy": [
+        "home",
+        "opening"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "B01",
+      "path": "assets/art/bathroom-morning.webp",
+      "mime": "image/webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 337294,
+      "sha256": "3f86e94e8fbe1839254aebbd36bb06c2a872bf52ea0a8aed83a650940e0bf3b8",
+      "alt": "清晨，窗边洗漱台上有琥珀色磨砂罐、银色水龙头和蓝色剃须乳。镜上贴着黄色便签，右上搁架摆着洁面和保湿用品。",
+      "usedBy": [
+        "S1",
+        "S2"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "B02",
+      "path": "assets/art/community-studio.webp",
+      "mime": "image/webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 361516,
+      "sha256": "2a6d4b758330051d15ef0cb3674234061cd9de5131258919c581dd88ebf20a5b",
+      "alt": "林澈在社区工作室的桌前看设计材料。手机屏幕上有护肤品图案，旁边放着长椅草图、保温杯和浅绿标签。",
+      "usedBy": [
+        "S3"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "B03",
+      "path": "assets/art/riverside-preparation.webp",
+      "mime": "image/webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 312136,
+      "sha256": "3f4faf3df21f3327f9fd79788a462b998628a20c7699229b1ae6dc4327d788c3",
+      "alt": "上海江畔，林澈戴宽檐帽、穿长袖，在遮阳棚下核对纸张。桌上有行程板、橙盖防晒用品和太阳镜。",
+      "usedBy": [
+        "S4"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "B01_evening",
+      "path": "assets/art/bathroom-evening.webp",
+      "mime": "image/webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 349714,
+      "sha256": "27e4b2a59409db5a4b535b9e7078d4647f2d6d83732e5099a4ea6943bf732d8e",
+      "alt": "同一间洗漱室亮起暖灯，镜边便签和左侧磨砂罐仍在，剃须用品已收起，基础护理用品留在右上架。",
+      "usedBy": [
+        "S5"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "B04",
+      "path": "assets/art/evening-desk.webp",
+      "mime": "image/webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 302290,
+      "sha256": "76b765f95e81f8ab3865bc5c402347bd13a5e98e974d07ee1f3554f3acf07199",
+      "alt": "夜里，林澈在书桌前望向窗外。左下手机亮着消息，右下深蓝笔记本上贴着休息便签。",
+      "usedBy": [
+        "S6"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "ENDING",
+      "path": "assets/art/ending-riverside.webp",
+      "mime": "image/webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 342804,
+      "sha256": "47719b3ba1076a374d74f2a7e065909d36583bd5ef103fe8960590d746822305",
+      "alt": "林澈和沈知夏在黄浦江边并肩微笑，身后是社区展板、轮渡和夕阳下的陆家嘴。",
+      "usedBy": [
+        "ending",
+        "summary"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "P01_avatar",
+      "path": "assets/art/avatar-lin.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 167984,
+      "sha256": "0876e23b0c18fc15009d9f5c85319b7c3b7db54ca9b2af48c8edf9580459dc7a",
+      "alt": "林澈，29 岁，黑色短发，浓眉，穿藏蓝工装衫。",
+      "usedBy": [
+        "dialogue"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    },
+    {
+      "id": "P02_avatar",
+      "path": "assets/art/avatar-shen.webp",
+      "mime": "image/webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 187178,
+      "sha256": "71a97214259f1795ec6eed32b698a30856ac3f76799e6d9b5aab3fbe025ae6ba",
+      "alt": "沈知夏，31 岁，挽低髻，戴细金圆框眼镜，浅驼外套上别着银杏胸针。",
+      "usedBy": [
+        "dialogue"
+      ],
+      "generationRecord": "Cindy Art（GPT Image 2 原创生成，v2 吉卜力手绘动画版；记录见 docs/art/PROMPTS.md），WebP 转码见 docs/art/ASSET_LIST.md",
+      "visualChecked": true,
+      "adultConfirmed": true,
+      "status": "ready"
+    }
+  ],
+  "sceneBindings": {
+    "S1": {
+      "artAssetId": "B01",
+      "objectPosition": "50% 50%",
+      "safeArea": {
+        "x": 0.06,
+        "y": 0.09,
+        "w": 0.91,
+        "h": 0.78
+      },
+      "cropNotes": "完整 3:2 横图随宽度缩放；320px 宽图宽 288px，热区中心距边至少 22px；不裁掉图边触区。",
+      "hotspots": {
+        "S1.o1": {
+          "mode": "hotspot",
+          "x": 0.155,
+          "y": 0.17,
+          "label": "镜边便签"
+        },
+        "S1.o2": {
+          "mode": "hotspot",
+          "x": 0.135,
+          "y": 0.76,
+          "label": "磨砂瓶"
+        },
+        "S1.o3": {
+          "mode": "hotspot",
+          "x": 0.88,
+          "y": 0.27,
+          "label": "清洁用品标签"
+        }
+      }
+    },
+    "S2": {
+      "artAssetId": "B01",
+      "objectPosition": "50% 50%",
+      "safeArea": {
+        "x": 0.06,
+        "y": 0.09,
+        "w": 0.91,
+        "h": 0.78
+      },
+      "cropNotes": "完整 3:2 横图随宽度缩放；320px 宽图宽 288px，热区中心距边至少 22px；不裁掉图边触区。",
+      "hotspots": {
+        "S2.o1": {
+          "mode": "hotspot",
+          "x": 0.51,
+          "y": 0.155,
+          "label": "两块局部图解"
+        },
+        "S2.o2": {
+          "mode": "hotspot",
+          "x": 0.715,
+          "y": 0.63,
+          "label": "剃须乳"
+        },
+        "S2.o3": {
+          "mode": "hotspot",
+          "x": 0.4,
+          "y": 0.555,
+          "label": "冲洗台"
+        }
+      }
+    },
+    "S3": {
+      "artAssetId": "B02",
+      "objectPosition": "50% 50%",
+      "safeArea": {
+        "x": 0.12,
+        "y": 0.06,
+        "w": 0.83,
+        "h": 0.92
+      },
+      "cropNotes": "完整 3:2 横图随宽度缩放；320px 宽图宽 288px，热区中心距边至少 22px；不裁掉图边触区。",
+      "hotspots": {
+        "S3.o1": {
+          "mode": "hotspot",
+          "x": 0.25,
+          "y": 0.79,
+          "label": "手机广告卡"
+        },
+        "S3.o2": {
+          "mode": "hotspot",
+          "x": 0.61,
+          "y": 0.85,
+          "label": "产品标签卡"
+        },
+        "S3.o3": {
+          "mode": "hotspot",
+          "x": 0.855,
+          "y": 0.16,
+          "label": "向导消息"
+        }
+      }
+    },
+    "S4": {
+      "artAssetId": "B03",
+      "objectPosition": "50% 50%",
+      "safeArea": {
+        "x": 0.06,
+        "y": 0.12,
+        "w": 0.89,
+        "h": 0.79
+      },
+      "cropNotes": "完整 3:2 横图随宽度缩放；320px 宽图宽 288px，热区中心距边至少 22px；不裁掉图边触区。",
+      "hotspots": {
+        "S4.o1": {
+          "mode": "hotspot",
+          "x": 0.21,
+          "y": 0.59,
+          "label": "活动行程"
+        },
+        "S4.o2": {
+          "mode": "hotspot",
+          "x": 0.422,
+          "y": 0.76,
+          "label": "防晒标签示意"
+        },
+        "S4.o3": {
+          "mode": "hotspot",
+          "x": 0.704,
+          "y": 0.182,
+          "label": "宽檐帽与长袖"
+        }
+      }
+    },
+    "S5": {
+      "artAssetId": "B01_evening",
+      "objectPosition": "50% 50%",
+      "safeArea": {
+        "x": 0.06,
+        "y": 0.09,
+        "w": 0.91,
+        "h": 0.78
+      },
+      "cropNotes": "完整 3:2 横图随宽度缩放；320px 宽图宽 288px，热区中心距边至少 22px；不裁掉图边触区。",
+      "hotspots": {
+        "S5.o1": {
+          "mode": "hotspot",
+          "x": 0.51,
+          "y": 0.155,
+          "label": "角质图解"
+        },
+        "S5.o2": {
+          "mode": "hotspot",
+          "x": 0.155,
+          "y": 0.17,
+          "label": "昨晚使用记录"
+        },
+        "S5.o3": {
+          "mode": "hotspot",
+          "x": 0.88,
+          "y": 0.27,
+          "label": "护理架"
+        }
+      }
+    },
+    "S6": {
+      "artAssetId": "B04",
+      "objectPosition": "50% 50%",
+      "safeArea": {
+        "x": 0.14,
+        "y": 0.11,
+        "w": 0.68,
+        "h": 0.87
+      },
+      "cropNotes": "完整 3:2 横图随宽度缩放；320px 宽图宽 288px，热区中心距边至少 22px；不裁掉图边触区。",
+      "hotspots": {
+        "S6.o1": {
+          "mode": "hotspot",
+          "x": 0.465,
+          "y": 0.275,
+          "label": "眼周示意"
+        },
+        "S6.o2": {
+          "mode": "hotspot",
+          "x": 0.71,
+          "y": 0.85,
+          "label": "昨夜便签"
+        },
+        "S6.o3": {
+          "mode": "hotspot",
+          "x": 0.295,
+          "y": 0.875,
+          "label": "向导消息"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "audioRevision": "skipped-by-user-2026-12-27",
+  "skippedByUser": true,
+  "assetsAvailable": false,
+  "note": "用户明确决定先跳过音乐。2 首 BGM 与 6 个音效均未交付、未伪造、未用程序合成；音频管理器保留稳定 ID 与接入位，资源缺失时安静降级为无声模式。",
+  "sourceDocs": [
+    {
+      "path": "docs/design/content.json",
+      "field": "presentation.audioIds",
+      "date": "2026-12-27"
+    }
+  ],
+  "assets": [
+    {"id": "A_bgm_home", "kind": "bgm", "loop": true, "status": "pending", "path": null, "durationSec": null, "crossfadeMs": 400},
+    {"id": "A_bgm_city", "kind": "bgm", "loop": true, "status": "pending", "path": null, "durationSec": null, "crossfadeMs": 400},
+    {"id": "A_ui_tap", "kind": "sfx", "loop": false, "status": "pending", "path": null, "durationSec": null},
+    {"id": "A_place", "kind": "sfx", "loop": false, "status": "pending", "path": null, "durationSec": null},
+    {"id": "A_adjust", "kind": "sfx", "loop": false, "status": "pending", "path": null, "durationSec": null},
+    {"id": "A_stamp", "kind": "sfx", "loop": false, "status": "pending", "path": null, "durationSec": null},
+    {"id": "A_transition", "kind": "sfx", "loop": false, "status": "pending", "path": null, "durationSec": null},
+    {"id": "A_finish", "kind": "sfx", "loop": false, "status": "pending", "path": null, "durationSec": null}
+  ]
+}

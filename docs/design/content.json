@@ -1,0 +1,3033 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.1",
+  "locale": "zh-CN",
+  "checkedAt": "2026-12-27",
+  "title": "护肤大作战",
+  "approval": {
+    "medicalScope": "Lead已独立核对13个来源并确认当前15条主张可用于首版常识教育。",
+    "reviewDocument": "docs/LEAD_REVIEW.md",
+    "runtimeTested": false,
+    "assetDeliveryStatus": "以美术和音频实际清单为准；内容文件不宣称资源已生成。"
+  },
+  "characters": [
+    {
+      "id": "linche",
+      "name": "林澈",
+      "age": 29,
+      "adult": true,
+      "role": "产品设计师",
+      "portraitId": "P01_avatar"
+    },
+    {
+      "id": "shenzhixia",
+      "name": "沈知夏",
+      "age": 31,
+      "adult": true,
+      "role": "社区健康科普编辑",
+      "portraitId": "P02_avatar",
+      "boundary": "不作诊断、不卖货、不替玩家开药。"
+    },
+    {
+      "id": "narrator",
+      "name": "旁白",
+      "role": "narration"
+    }
+  ],
+  "home": {
+    "title": "护肤大作战",
+    "subtitle": "照顾好自己，从读懂今天的生活开始。",
+    "startLabel": "开始今天",
+    "continueLabel": "继续今天",
+    "knowledgeLabel": "知识手册",
+    "settingsLabel": "声音与显示",
+    "notice": "生活护理常识游戏，不提供诊断。角色均为成年人。",
+    "artAssetId": "COVER",
+    "musicId": "A_bgm_home"
+  },
+  "opening": {
+    "artAssetId": "COVER",
+    "dialogues": [
+      {
+        "id": "O1",
+        "speakerId": "linche",
+        "text": "周六还有社区共创活动。我想把自己照顾舒服，也想把护理架整理清楚。",
+        "claimIds": []
+      },
+      {
+        "id": "O2",
+        "speakerId": "linche",
+        "text": "昨晚跟着视频用了磨砂，今天脸颊有点紧。知夏，陪我把今天的护理理一遍？",
+        "claimIds": []
+      },
+      {
+        "id": "O3",
+        "speakerId": "shenzhixia",
+        "text": "可以。先看生活线索，再选适合眼前情境的办法。我们不做肤质诊断，也不追求一张没有纹理的脸。",
+        "claimIds": []
+      },
+      {
+        "id": "O4",
+        "speakerId": "narrator",
+        "text": "林澈，29岁，产品设计师。沈知夏，31岁，社区健康科普编辑。",
+        "claimIds": []
+      }
+    ],
+    "continueLabel": "打开第一张任务卡"
+  },
+  "tutorials": [
+    {
+      "id": "T1",
+      "trigger": "firstObservationScene",
+      "text": "点亮场景里的线索，也可以点下方的线索列表。"
+    },
+    {
+      "id": "T2",
+      "trigger": "secondDistinctObservation",
+      "text": "信息够了，试着选一个方案。还有一条线索可看。"
+    },
+    {
+      "id": "T3",
+      "trigger": "firstAction",
+      "text": "先点卡片，再点目标位置；也可以拖动。放错能随时调整。"
+    },
+    {
+      "id": "T4",
+      "trigger": "firstExplanation",
+      "text": "印章奖励的是护理习惯。知识卡里的‘依据与边界’可以随时查看。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "title": "早上，把清洁做轻一点",
+      "header": "08:00 · 家中洗手台",
+      "artAssetId": "B01",
+      "portraitIds": [
+        "P01_avatar",
+        "P02_avatar"
+      ],
+      "musicId": "A_bgm_home",
+      "intro": {
+        "id": "S1.intro",
+        "speakerId": "linche",
+        "text": "鼻子有点油，脸颊却紧绷。是不是洗得越狠越好？"
+      },
+      "observations": [
+        {
+          "id": "S1.o1",
+          "label": "镜边便签",
+          "text": "自我感受：鼻部油光，脸颊紧绷。一个人的不同部位也可能有不同需要。",
+          "claimIds": [
+            "C03"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S1.o2",
+          "label": "磨砂瓶",
+          "text": "昨晚已经用过磨砂。今天先别因为紧绷而继续加码。",
+          "claimIds": [
+            "C02"
+          ],
+          "sourceIds": [
+            "M02"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S1.o3",
+          "label": "清洁用品标签",
+          "text": "架上有温和洁面与无香精保湿乳。先看使用说明，再按需要选择。",
+          "claimIds": [
+            "C01",
+            "C03"
+          ],
+          "sourceIds": [
+            "M01",
+            "M03"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        }
+      ],
+      "minObservations": 2,
+      "question": "现在怎么整理早间护理？",
+      "choices": [
+        {
+          "id": "S1.A",
+          "text": "用热水和磨砂，洗到完全没有油。",
+          "appropriate": false,
+          "feedback": "紧绷不是更干净的证明。热水、摩擦和继续去角质都可能增加刺激；回看昨晚的线索。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "原来洗完紧，不是清洁奖章。"
+          },
+          "claimIds": [
+            "C01",
+            "C02"
+          ],
+          "sourceIds": [
+            "M01",
+            "M02"
+          ],
+          "hintObservationId": "S1.o2",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S1.B",
+          "text": "温和清洁，轻拍擦干，再按需要保湿。",
+          "appropriate": true,
+          "feedback": "你同时照顾了清洁与脸颊的需要。油光并不意味着所有部位都不需要保湿。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "先别和自己的脸较劲。"
+          },
+          "claimIds": [
+            "C01",
+            "C03"
+          ],
+          "sourceIds": [
+            "M01",
+            "M03"
+          ],
+          "hintObservationId": null,
+          "nextOnFeedback": "action"
+        },
+        {
+          "id": "S1.C",
+          "text": "只要鼻子出油，整张脸都不需要保湿。",
+          "appropriate": false,
+          "feedback": "别只凭一个部位下结论。脸颊仍在紧绷，护理可以按部位需要调整。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "我漏看了脸颊这条信息。"
+          },
+          "claimIds": [
+            "C03"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hintObservationId": "S1.o1",
+          "nextOnFeedback": "decision"
+        }
+      ],
+      "appropriateChoiceId": "S1.B",
+      "action": {
+        "inputModes": [
+          "tapCardThenTapTarget",
+          "dragAndDrop",
+          "keyboard"
+        ],
+        "wrongPlacement": "returnToCardRack",
+        "allowUndo": true,
+        "penalty": 0,
+        "firstAttemptStatistics": false,
+        "confirmationDisabledUntilComplete": true,
+        "incompleteMessage": "还有位置没整理好，继续试试。",
+        "changedMessage": "方案已调整。这里展示步骤，不预测真实护理效果。",
+        "id": "S1.action",
+        "kind": "tray",
+        "mode": "order",
+        "title": "整理洗手台",
+        "instruction": "按顺序放好3步，闲置的用品留在架上。",
+        "cards": [
+          {
+            "id": "gentle",
+            "text": "温水与温和洁面",
+            "claimIds": [
+              "C01"
+            ],
+            "targetId": "step1",
+            "errorMessage": "先完成清洁，再安排后续护理。"
+          },
+          {
+            "id": "dry",
+            "text": "冲净后轻拍擦干",
+            "claimIds": [
+              "C01"
+            ],
+            "targetId": "step2",
+            "errorMessage": "先完成清洁，再安排后续护理。"
+          },
+          {
+            "id": "moist",
+            "text": "按需要保湿",
+            "claimIds": [
+              "C03"
+            ],
+            "targetId": "step3",
+            "errorMessage": "先完成清洁，再安排后续护理。"
+          },
+          {
+            "id": "scrub",
+            "text": "追加磨砂",
+            "claimIds": [
+              "C02"
+            ],
+            "errorMessage": "这一幕不追加去角质，先照顾紧绷。"
+          }
+        ],
+        "targets": [
+          {
+            "id": "step1",
+            "label": "第1步"
+          },
+          {
+            "id": "step2",
+            "label": "第2步"
+          },
+          {
+            "id": "step3",
+            "label": "第3步"
+          }
+        ],
+        "completion": {
+          "type": "exactOrderedCards",
+          "targetOrder": [
+            "step1",
+            "step2",
+            "step3"
+          ],
+          "cardOrder": [
+            "gentle",
+            "dry",
+            "moist"
+          ],
+          "unusedCards": [
+            "scrub"
+          ]
+        },
+        "confirmLabel": "洗手台整理好了",
+        "boundaries": [
+          "这是步骤演练，不映射真实清洁时长或产品剂量。"
+        ],
+        "authoringNotes": "操作 TRAY_ORDER：标题“整理洗手台”；副文案“按顺序放好3步，闲置的用品留在架上。” 待选卡：`gentle`“温水与温和洁面”、`dry`“冲净后轻拍擦干”、`moist`“按需要保湿”、`scrub`“追加磨砂”。正确槽依次 gentle/dry/moist。每槽可换，scrub 放入时提示“这一幕不追加去角质，先照顾紧绷。” 其他错序提示“先完成清洁，再安排后续护理。” 最终确认按钮“洗手台整理好了”。这是步骤演练，不映射真实清洁时长或产品剂量。"
+      },
+      "completionFeedback": {
+        "text": "今天做对了：用温和清洁代替用力搓洗，留意不同部位的需要。边界：这不是一次肤质诊断。",
+        "claimIds": [
+          "C01",
+          "C03"
+        ],
+        "sourceIds": [
+          "M01",
+          "M03"
+        ]
+      },
+      "reward": {
+        "stampId": "S1",
+        "stampLabel": "温和起步",
+        "knowledgeId": "K1"
+      },
+      "diagramId": "D01",
+      "bridge": {
+        "speakerId": "linche",
+        "text": "接下来要剃须，慢一点也来得及。"
+      },
+      "nextSceneId": "S2",
+      "nextStage": "scene",
+      "claimIds": [
+        "C03",
+        "C02",
+        "C01"
+      ],
+      "sourceIds": [
+        "M03",
+        "M02",
+        "M01"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "顺着毛流，整理剃须步骤",
+      "header": "08:10 · 出门前",
+      "artAssetId": "B01",
+      "portraitIds": [
+        "P01_avatar",
+        "P02_avatar"
+      ],
+      "musicId": "A_bgm_home",
+      "intro": {
+        "id": "S2.intro",
+        "speakerId": "linche",
+        "text": "赶时间时，我总想逆着刮个彻底。今天换个思路？"
+      },
+      "observations": [
+        {
+          "id": "S2.o1",
+          "label": "两块局部图解",
+          "text": "箭头代表这个示意区域的毛发生长方向。不同人的毛流、不同部位的方向都可能不同。",
+          "claimIds": [
+            "C04"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S2.o2",
+          "label": "剃须乳",
+          "text": "先湿润皮肤和毛发，再使用剃须润滑产品。",
+          "claimIds": [
+            "C04"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S2.o3",
+          "label": "冲洗台",
+          "text": "每刮一下冲洗刀头，不靠同一处反复用力换取安心。",
+          "claimIds": [
+            "C04"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        }
+      ],
+      "minObservations": 2,
+      "question": "这次选哪套剃须办法？",
+      "choices": [
+        {
+          "id": "S2.A",
+          "text": "湿润准备，用剃须乳，顺毛流轻轻刮。",
+          "appropriate": true,
+          "feedback": "准备与方向都考虑到了。接下来按图解练一次，别把图上的方向当作所有人的固定方向。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "先看毛流，再下手。"
+          },
+          "claimIds": [
+            "C04"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hintObservationId": null,
+          "nextOnFeedback": "action"
+        },
+        {
+          "id": "S2.B",
+          "text": "直接干刮，省掉准备时间。",
+          "appropriate": false,
+          "feedback": "先湿润并使用剃须润滑产品，有助于减少剃须刺激。把准备步骤加回来。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "省一步，未必更省心。"
+          },
+          "claimIds": [
+            "C04"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hintObservationId": "S2.o2",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S2.C",
+          "text": "拉紧皮肤，逆着毛流反复刮。",
+          "appropriate": false,
+          "feedback": "拉紧、过度贴近和错误方向可能增加剃须问题。试着顺着实际毛流调整。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "不把彻底当成唯一目标。"
+          },
+          "claimIds": [
+            "C04"
+          ],
+          "sourceIds": [
+            "M03"
+          ],
+          "hintObservationId": "S2.o1",
+          "nextOnFeedback": "decision"
+        }
+      ],
+      "appropriateChoiceId": "S2.A",
+      "action": {
+        "inputModes": [
+          "tapCardThenTapTarget",
+          "dragAndDrop",
+          "keyboard"
+        ],
+        "wrongPlacement": "returnToCardRack",
+        "allowUndo": true,
+        "penalty": 0,
+        "firstAttemptStatistics": false,
+        "confirmationDisabledUntilComplete": true,
+        "incompleteMessage": "还有位置没整理好，继续试试。",
+        "changedMessage": "方案已调整。这里展示步骤，不预测真实护理效果。",
+        "id": "S2.action",
+        "kind": "tray",
+        "mode": "direction",
+        "title": "整理剃须步骤",
+        "instruction": "准备步骤已放好。先看每个局部的毛流，选择顺向，再加入冲洗刀头。",
+        "fixedCards": [
+          {
+            "id": "prepareWet",
+            "text": "湿润皮肤与毛发",
+            "claimIds": [
+              "C04"
+            ]
+          },
+          {
+            "id": "prepareCream",
+            "text": "使用剃须乳",
+            "claimIds": [
+              "C04"
+            ]
+          }
+        ],
+        "directions": [
+          {
+            "id": "up",
+            "label": "向上",
+            "symbol": "↑"
+          },
+          {
+            "id": "down",
+            "label": "向下",
+            "symbol": "↓"
+          },
+          {
+            "id": "left",
+            "label": "向左",
+            "symbol": "←"
+          },
+          {
+            "id": "right",
+            "label": "向右",
+            "symbol": "→"
+          }
+        ],
+        "regions": [
+          {
+            "id": "regionA",
+            "label": "局部A",
+            "hairDirection": "down",
+            "correctDirection": "down",
+            "errorMessage": "看这一区域的毛流箭头，顺着它选择。"
+          },
+          {
+            "id": "regionB",
+            "label": "局部B",
+            "hairDirection": "right",
+            "correctDirection": "right",
+            "errorMessage": "看这一区域的毛流箭头，顺着它选择。"
+          }
+        ],
+        "cards": [
+          {
+            "id": "rinse",
+            "text": "每刮一下，冲洗刀头",
+            "claimIds": [
+              "C04"
+            ],
+            "targetId": "finish",
+            "errorMessage": "记得把冲洗刀头放进收尾步骤。"
+          }
+        ],
+        "targets": [
+          {
+            "id": "finish",
+            "label": "剃须中的冲洗安排"
+          }
+        ],
+        "completion": {
+          "type": "allDirectionsAndPlacement",
+          "directions": {
+            "regionA": "down",
+            "regionB": "right"
+          },
+          "placements": {
+            "rinse": "finish"
+          }
+        },
+        "confirmLabel": "剃须步骤排好了",
+        "boundaries": [
+          "箭头代表本示意区域，不是所有人的固定毛流方向。",
+          "不让玩家在角色脸上来回刮，不表现切割、血液或压力医学读数。"
+        ],
+        "authoringNotes": "操作 TRAY_DIRECTION（复用托盘）：已固定前两卡“湿润皮肤与毛发”“使用剃须乳”；两块图解分别显示毛流↓、毛流→。每块提供“↑”“↓”“←”“→”4个带文字的按钮（如“向下”）；选↓、→有效。错误提示“看这一区域的毛流箭头，顺着它选择。” 最后把“每刮一下，冲洗刀头”放入收尾槽。确认“剃须步骤排好了”。不让玩家在角色脸上用鼠标来回刮，不表现真皮切割、血液或压力医学读数。"
+      },
+      "completionFeedback": {
+        "text": "今天做对了：湿润、润滑、顺毛流，并记得冲洗刀头。若反复出现剃须后的皮肤问题，可以咨询皮肤科。",
+        "claimIds": [
+          "C04",
+          "C12"
+        ],
+        "sourceIds": [
+          "M03",
+          "M01"
+        ]
+      },
+      "reward": {
+        "stampId": "S2",
+        "stampLabel": "顺势照护",
+        "knowledgeId": "K2"
+      },
+      "diagramId": "D02",
+      "bridge": {
+        "speakerId": "linche",
+        "text": "社区活动见。先把这个大包小包搬过去。"
+      },
+      "nextSceneId": "S3",
+      "nextStage": "scene",
+      "claimIds": [
+        "C04",
+        "C12"
+      ],
+      "sourceIds": [
+        "M03",
+        "M01"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "不追求没有毛孔的脸",
+      "header": "10:30 · 社区共创空间",
+      "artAssetId": "B02",
+      "portraitIds": [
+        "P01_avatar",
+        "P02_avatar"
+      ],
+      "musicId": "A_bgm_city",
+      "intro": {
+        "id": "S3.intro",
+        "speakerId": "linche",
+        "text": "讨论设计时，手机弹出‘一次关闭毛孔’的广告。这个承诺靠谱吗？"
+      },
+      "observations": [
+        {
+          "id": "S3.o1",
+          "label": "手机广告卡",
+          "text": "广告写着：‘一次护理，永久关闭毛孔。’这是待判断的宣传语，不是游戏结论。",
+          "claimIds": [],
+          "sourceIds": [],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S3.o2",
+          "label": "产品标签卡",
+          "text": "另一瓶只写着：温和清洁、不易堵塞毛孔。标签说明用途，不等于保证适合每个人。",
+          "claimIds": [
+            "C05"
+          ],
+          "sourceIds": [
+            "M04",
+            "M13"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S3.o3",
+          "label": "向导消息",
+          "text": "毛孔是正常结构。我们关注温和护理和减少堵塞，不给皮肤纹理打分。",
+          "claimIds": [
+            "C05"
+          ],
+          "sourceIds": [
+            "M04",
+            "M13"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        }
+      ],
+      "minObservations": 2,
+      "question": "你会把哪句话留进自己的护理清单？",
+      "choices": [
+        {
+          "id": "S3.A",
+          "text": "反复挤和用力洗，毛孔才会干净。",
+          "appropriate": false,
+          "feedback": "挤压与摩擦会刺激皮肤，不能当作‘更干净’的保证。先回到温和护理。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "把力度收回来。"
+          },
+          "claimIds": [
+            "C05"
+          ],
+          "sourceIds": [
+            "M04",
+            "M13"
+          ],
+          "hintObservationId": "S3.o3",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S3.B",
+          "text": "先热水打开，再冰敷永久关住毛孔。",
+          "appropriate": false,
+          "feedback": "不能把毛孔当成能永久关上的门，也不要用热水刺激来追求这种效果。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "这个比喻听着顺，未必可靠。"
+          },
+          "claimIds": [
+            "C05",
+            "C06"
+          ],
+          "sourceIds": [
+            "M04",
+            "M13",
+            "M11",
+            "M12"
+          ],
+          "hintObservationId": "S3.o2",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S3.C",
+          "text": "温和清洁，看标签，不追求永久关闭毛孔。",
+          "appropriate": true,
+          "feedback": "抓住了可执行的事，也识别了夸张承诺。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "正常纹理，不必变成敌人。"
+          },
+          "claimIds": [
+            "C05",
+            "C06"
+          ],
+          "sourceIds": [
+            "M04",
+            "M13",
+            "M11",
+            "M12"
+          ],
+          "hintObservationId": null,
+          "nextOnFeedback": "action"
+        }
+      ],
+      "appropriateChoiceId": "S3.C",
+      "action": {
+        "inputModes": [
+          "tapCardThenTapTarget",
+          "dragAndDrop",
+          "keyboard"
+        ],
+        "wrongPlacement": "returnToCardRack",
+        "allowUndo": true,
+        "penalty": 0,
+        "firstAttemptStatistics": false,
+        "confirmationDisabledUntilComplete": true,
+        "incompleteMessage": "还有位置没整理好，继续试试。",
+        "changedMessage": "方案已调整。这里展示步骤，不预测真实护理效果。",
+        "id": "S3.action",
+        "kind": "sort",
+        "mode": "twoGroups",
+        "title": "把标签与夸张承诺分开",
+        "instruction": "把4张卡放进合适的一栏。",
+        "targets": [
+          {
+            "id": "reference",
+            "label": "可参考的信息",
+            "footnote": "仍需结合个人耐受和正规产品说明"
+          },
+          {
+            "id": "unreliable",
+            "label": "夸张或不可靠承诺"
+          }
+        ],
+        "cards": [
+          {
+            "id": "gentle",
+            "text": "温和清洁",
+            "claimIds": [
+              "C05"
+            ],
+            "targetId": "reference",
+            "errorMessage": "这是可参考的信息，不是效果保证。"
+          },
+          {
+            "id": "label",
+            "text": "不易堵塞毛孔标签",
+            "claimIds": [
+              "C05"
+            ],
+            "targetId": "reference",
+            "errorMessage": "这是可参考的信息，不是效果保证。"
+          },
+          {
+            "id": "forever",
+            "text": "一次永久关闭毛孔",
+            "claimIds": [
+              "C06"
+            ],
+            "targetId": "unreliable",
+            "errorMessage": "这张卡夸大了效果或把力度当作效果。"
+          },
+          {
+            "id": "force",
+            "text": "越用力洗，毛孔越小",
+            "claimIds": [
+              "C05"
+            ],
+            "targetId": "unreliable",
+            "errorMessage": "这张卡夸大了效果或把力度当作效果。"
+          }
+        ],
+        "completion": {
+          "type": "allCardTargetsMatch",
+          "placements": {
+            "gentle": "reference",
+            "label": "reference",
+            "forever": "unreliable",
+            "force": "unreliable"
+          }
+        },
+        "confirmLabel": "我的清单更清楚了",
+        "boundaries": [
+          "分类中的夸张承诺是待辨别对象，不收录为护理建议。"
+        ],
+        "authoringNotes": "操作 SORT：标题“把标签与夸张承诺分开”；左右栏“可参考的信息”“夸张或不可靠承诺”。4张卡：`gentle`“温和清洁”→左；`label`“不易堵塞毛孔标签”→左；`forever`“一次永久关闭毛孔”→右；`force`“越用力洗，毛孔越小”→右。左栏脚注“仍需结合个人耐受和正规产品说明”。错误提示，前2张：“这是可参考的信息，不是效果保证。” 后2张：“这张卡夸大了效果或把力度当作效果。” 确认“我的清单更清楚了”。"
+      },
+      "completionFeedback": {
+        "text": "今天做对了：把标签信息和广告承诺分开。边界：护理可以帮助改善一些外观问题，但本游戏不承诺永久缩小毛孔。",
+        "claimIds": [
+          "C05",
+          "C06"
+        ],
+        "sourceIds": [
+          "M04",
+          "M13",
+          "M11",
+          "M12"
+        ]
+      },
+      "reward": {
+        "stampId": "S3",
+        "stampLabel": "读懂标签",
+        "knowledgeId": "K3"
+      },
+      "diagramId": "D03",
+      "bridge": {
+        "speakerId": "shenzhixia",
+        "text": "下午去江边布置展板，记得先做好户外准备。"
+      },
+      "nextSceneId": "S4",
+      "nextStage": "scene",
+      "claimIds": [
+        "C05",
+        "C06"
+      ],
+      "sourceIds": [
+        "M04",
+        "M13",
+        "M11",
+        "M12"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "把防晒排进行程",
+      "header": "14:00 · 江边活动准备区",
+      "artAssetId": "B03",
+      "portraitIds": [
+        "P01_avatar",
+        "P02_avatar"
+      ],
+      "musicId": "A_bgm_city",
+      "intro": {
+        "id": "S4.intro",
+        "speakerId": "linche",
+        "text": "14点在有遮阴的准备区集合，等会儿沿江布置展板。怎么把防晒安排进去？"
+      },
+      "observations": [
+        {
+          "id": "S4.o1",
+          "label": "活动行程",
+          "text": "题目行程：14:00准备，14:15出发；15:00明显出汗；17:00仍在户外。每次处理完再推进虚构时间。",
+          "claimIds": [],
+          "sourceIds": [],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S4.o2",
+          "label": "防晒标签示意",
+          "text": "本题用品：SPF30+、广谱UVA/UVB防护、耐水。实际使用请读正规产品中文标签，耐水不等于全天不用补。",
+          "claimIds": [
+            "C07"
+          ],
+          "sourceIds": [
+            "M05"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S4.o3",
+          "label": "宽檐帽与长袖",
+          "text": "遮阴、合适的防护衣物和防晒用品一起安排；防晒霜不是唯一措施。",
+          "claimIds": [
+            "C09"
+          ],
+          "sourceIds": [
+            "M07"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        }
+      ],
+      "minObservations": 2,
+      "question": "哪种准备更适合这段户外行程？",
+      "choices": [
+        {
+          "id": "S4.A",
+          "text": "早上涂过，今天不再考虑防护。",
+          "appropriate": false,
+          "feedback": "户外防护要随行程调整。补涂、遮阴和衣物仍然需要安排，不能把早上一次当作全天保证。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "得把下午这段也算上。"
+          },
+          "claimIds": [
+            "C08",
+            "C09"
+          ],
+          "sourceIds": [
+            "M06",
+            "M07"
+          ],
+          "hintObservationId": "S4.o1",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S4.B",
+          "text": "看标签、提前涂，搭配遮阴衣物并安排补涂。",
+          "appropriate": true,
+          "feedback": "有用品，也有行程安排。我们用时间卡练习，不必真的等两个小时。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "把提醒写进计划里就好。"
+          },
+          "claimIds": [
+            "C07",
+            "C08",
+            "C09"
+          ],
+          "sourceIds": [
+            "M05",
+            "M06",
+            "M07"
+          ],
+          "hintObservationId": null,
+          "nextOnFeedback": "action"
+        },
+        {
+          "id": "S4.C",
+          "text": "只买更高SPF，就能无限延长补涂间隔。",
+          "appropriate": false,
+          "feedback": "更高SPF不是无限延时。户外通常约每2小时补涂，游泳或出汗后需及时补涂并遵循产品说明。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "数字不能替我把后面的事都做完。"
+          },
+          "claimIds": [
+            "C08"
+          ],
+          "sourceIds": [
+            "M06"
+          ],
+          "hintObservationId": "S4.o2",
+          "nextOnFeedback": "decision"
+        }
+      ],
+      "appropriateChoiceId": "S4.B",
+      "action": {
+        "inputModes": [
+          "tapCardThenTapTarget",
+          "dragAndDrop",
+          "keyboard"
+        ],
+        "wrongPlacement": "returnToCardRack",
+        "allowUndo": false,
+        "penalty": 0,
+        "firstAttemptStatistics": false,
+        "confirmationDisabledUntilComplete": true,
+        "incompleteMessage": "还有位置没整理好，继续试试。",
+        "changedMessage": "方案已调整。这里展示步骤，不预测真实护理效果。",
+        "id": "S4.action",
+        "kind": "timeline",
+        "mode": "simulatedEvents",
+        "title": "把防晒排进行程",
+        "instruction": "给当前时刻选好行动，再推进行程。这里的时间是题目时间。",
+        "advanceLabel": "推进行程",
+        "useRealClock": false,
+        "backgroundReminders": false,
+        "events": [
+          {
+            "id": "E1",
+            "time": "14:00",
+            "label": "遮阴准备区",
+            "claimIds": [
+              "C08",
+              "C09"
+            ],
+            "choices": [
+              {
+                "id": "E1.A",
+                "text": "按标签足量涂抹暴露部位，约15分钟后再出发",
+                "appropriate": true,
+                "feedback": "先完成出门前准备，再推进到14:15。"
+              },
+              {
+                "id": "E1.B",
+                "text": "14:15到太阳下再想起来涂",
+                "appropriate": false,
+                "feedback": "先完成出门前准备，再推进到14:15。"
+              }
+            ],
+            "appropriateChoiceId": "E1.A",
+            "afterComplete": {
+              "departureTime": "14:15",
+              "text": "14:15 · 准备完成，再出发。",
+              "planIcons": [
+                "宽檐帽",
+                "防护长袖",
+                "遮阴"
+              ],
+              "lastApplied": "14:00"
+            }
+          },
+          {
+            "id": "E2",
+            "time": "15:00",
+            "label": "明显出汗",
+            "claimIds": [
+              "C08"
+            ],
+            "choices": [
+              {
+                "id": "E2.A",
+                "text": "到遮阴处，擦干后按标签及时补涂",
+                "appropriate": true,
+                "feedback": "把出汗后的需要考虑进去，再继续行程。"
+              },
+              {
+                "id": "E2.B",
+                "text": "没到2小时，不用理会",
+                "appropriate": false,
+                "feedback": "出汗后的补涂需要单独考虑，不必等原定时间。"
+              }
+            ],
+            "appropriateChoiceId": "E2.A",
+            "afterComplete": {
+              "lastApplied": "15:00",
+              "text": "题目中最近一次补涂：15:00。"
+            }
+          },
+          {
+            "id": "E3",
+            "time": "17:00",
+            "label": "仍在户外",
+            "claimIds": [
+              "C07",
+              "C08",
+              "C09"
+            ],
+            "choices": [
+              {
+                "id": "E3.A",
+                "text": "距离上次约2小时，安排补涂并继续遮阴防护",
+                "appropriate": true,
+                "feedback": "继续按标签和活动情况安排防护。"
+              },
+              {
+                "id": "E3.B",
+                "text": "耐水就能一直管用",
+                "appropriate": false,
+                "feedback": "耐水不等于永久有效，补涂仍需按标签和活动情况安排。"
+              }
+            ],
+            "appropriateChoiceId": "E3.A",
+            "afterComplete": {
+              "lastApplied": "17:00",
+              "text": "今天的户外计划完成。"
+            }
+          }
+        ],
+        "completion": {
+          "type": "allEventsAppropriateAndAdvanced",
+          "eventOrder": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "requireExplicitAdvance": true
+        },
+        "confirmLabel": "今天的户外计划完成",
+        "boundaries": [
+          "每个节点可重选，不统计第一遍操作正确率。",
+          "15:00完成后，题目中的最近一次补涂时间重设为15:00，因此17:00约为2小时后。",
+          "不以几个点按代表足量涂抹，不标注虚构mg/cm²或真实防晒覆盖率。",
+          "足量遵循真实产品说明，不加入未经核对的两指剂量。",
+          "游戏不会在后台发补涂提醒，真实使用按正规产品中文标签。"
+        ],
+        "authoringNotes": "操作 TIMELINE：三事件依次解锁，正确行动后由玩家点“推进行程”，无后台计时器。\n\n1. E1“14:00 · 遮阴准备区”。两卡：“按标签足量涂抹暴露部位，约15分钟后再出发”（合适）/“14:15到太阳下再想起来涂”（纠正提示“先完成出门前准备，再推进到14:15。”）。确认后盖上帽、长袖、遮阴三枚计划图标；它们表示方案安排，不代表真实照射测量。[C08,C09]\n2. E2“15:00 · 明显出汗”。两卡：“到遮阴处，擦干后按标签及时补涂”（合适）/“没到2小时，不用理会”（提示“出汗后的补涂需要单独考虑，不必等原定时间。”）。事件完成后 lastApplied=15:00；游戏只用它解释下一事件，不做真实提醒。[C08]\n3. E3“17:00 · 仍在户外”。两卡：“距离上次约2小时，安排补涂并继续遮阴防护”（合适）/“耐水就能一直管用”（提示“耐水不等于永久有效，补涂仍需按标签和活动情况安排。”）。[C07,C08,C09]\n\n每事件可重选，无第一遍统计；确认“今天的户外计划完成”。本题不以几个点按代表足量涂抹，不标注虚构mg/cm²或真实防晒覆盖率。文本“足量”遵从产品说明；不加入未经核对的两指剂量。",
+        "retryCurrentEvent": true
+      },
+      "completionFeedback": {
+        "text": "今天做对了：防护组合、提前准备、出汗后与持续户外的补涂。边界：时间卡是学习演练，不是实际补涂提醒；真实使用按产品标签。",
+        "claimIds": [
+          "C07",
+          "C08",
+          "C09"
+        ],
+        "sourceIds": [
+          "M05",
+          "M06",
+          "M07"
+        ]
+      },
+      "reward": {
+        "stampId": "S4",
+        "stampLabel": "有备出门",
+        "knowledgeId": "K4"
+      },
+      "diagramId": "D04",
+      "bridge": {
+        "speakerId": "linche",
+        "text": "活动完成。晚上回家，把多余的步骤收一收。"
+      },
+      "nextSceneId": "S5",
+      "nextStage": "scene",
+      "claimIds": [
+        "C07",
+        "C09",
+        "C08"
+      ],
+      "sourceIds": [
+        "M05",
+        "M07",
+        "M06"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "角质，保留该有的分寸",
+      "header": "19:00 · 晚间洗手台",
+      "artAssetId": "B01_evening",
+      "portraitIds": [
+        "P01_avatar",
+        "P02_avatar"
+      ],
+      "musicId": "A_bgm_home",
+      "intro": {
+        "id": "S5.intro",
+        "speakerId": "linche",
+        "text": "昨天用了磨砂，今天早上还紧绷。晚上不如再刷一遍，把所谓‘老废角质’清掉？"
+      },
+      "observations": [
+        {
+          "id": "S5.o1",
+          "label": "角质图解",
+          "text": "角质层参与皮肤屏障与水分保持，不是一层必须全部去掉的脏东西。",
+          "claimIds": [
+            "C10"
+          ],
+          "sourceIds": [
+            "M08"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S5.o2",
+          "label": "昨晚使用记录",
+          "text": "昨晚已磨砂，今天紧绷。去角质不是每个人都必需，也没有适合所有人的固定频率。",
+          "claimIds": [
+            "C02"
+          ],
+          "sourceIds": [
+            "M02"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S5.o3",
+          "label": "护理架",
+          "text": "今晚的选择可以更简单。若产品引起刺痛或灼热，应停用这类刺激产品；持续不适可咨询皮肤科。",
+          "claimIds": [
+            "C11",
+            "C12"
+          ],
+          "sourceIds": [
+            "M09",
+            "M01",
+            "M03"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        }
+      ],
+      "minObservations": 2,
+      "question": "今晚给护理架做哪种调整？",
+      "choices": [
+        {
+          "id": "S5.A",
+          "text": "把磨砂和酸类叠上，追求一步到位。",
+          "appropriate": false,
+          "feedback": "已有紧绷线索时，继续叠加刺激步骤可能适得其反。先把额外去角质收起来。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "少一步，也是一种决定。"
+          },
+          "claimIds": [
+            "C02"
+          ],
+          "sourceIds": [
+            "M02"
+          ],
+          "hintObservationId": "S5.o2",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S5.B",
+          "text": "坚持到刺痛，说明产品正在起效。",
+          "appropriate": false,
+          "feedback": "刺痛、灼热不能当作有效的证据。先停用引起刺激的产品，持续不适请咨询专业人员。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "不舒服不必硬扛。"
+          },
+          "claimIds": [
+            "C11",
+            "C12"
+          ],
+          "sourceIds": [
+            "M09",
+            "M01",
+            "M03"
+          ],
+          "hintObservationId": "S5.o3",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S5.C",
+          "text": "今晚温和清洁、按需保湿，暂缓额外去角质。",
+          "appropriate": true,
+          "feedback": "你把情境放在步骤数量前面。不需要为了集齐瓶瓶罐罐而给皮肤加任务。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "护理架终于清爽了。"
+          },
+          "claimIds": [
+            "C01",
+            "C02"
+          ],
+          "sourceIds": [
+            "M01",
+            "M02"
+          ],
+          "hintObservationId": null,
+          "nextOnFeedback": "action"
+        }
+      ],
+      "appropriateChoiceId": "S5.C",
+      "action": {
+        "inputModes": [
+          "tapCardThenTapTarget",
+          "dragAndDrop",
+          "keyboard"
+        ],
+        "wrongPlacement": "returnToCardRack",
+        "allowUndo": true,
+        "penalty": 0,
+        "firstAttemptStatistics": false,
+        "confirmationDisabledUntilComplete": true,
+        "incompleteMessage": "还有位置没整理好，继续试试。",
+        "changedMessage": "方案已调整。这里展示步骤，不预测真实护理效果。",
+        "id": "S5.action",
+        "kind": "tray",
+        "mode": "keep",
+        "title": "今晚留下必要步骤",
+        "instruction": "把5张卡放进今晚安排或今晚暂缓。",
+        "targets": [
+          {
+            "id": "keep",
+            "label": "今晚安排"
+          },
+          {
+            "id": "defer",
+            "label": "今晚暂缓"
+          }
+        ],
+        "cards": [
+          {
+            "id": "gentle",
+            "text": "温和清洁",
+            "claimIds": [
+              "C01"
+            ],
+            "targetId": "keep",
+            "errorMessage": "结合今天紧绷、昨晚已磨砂的线索，把额外去角质放回架子。"
+          },
+          {
+            "id": "moist",
+            "text": "按需保湿",
+            "claimIds": [
+              "C03"
+            ],
+            "targetId": "keep",
+            "errorMessage": "结合今天紧绷、昨晚已磨砂的线索，把额外去角质放回架子。"
+          },
+          {
+            "id": "pause",
+            "text": "暂缓额外去角质",
+            "claimIds": [
+              "C02"
+            ],
+            "targetId": "keep",
+            "errorMessage": "结合今天紧绷、昨晚已磨砂的线索，把额外去角质放回架子。"
+          },
+          {
+            "id": "scrub",
+            "text": "追加磨砂",
+            "claimIds": [
+              "C02"
+            ],
+            "targetId": "defer",
+            "errorMessage": "结合今天紧绷、昨晚已磨砂的线索，把额外去角质放回架子。"
+          },
+          {
+            "id": "acid",
+            "text": "叠加酸类去角质",
+            "claimIds": [
+              "C02"
+            ],
+            "targetId": "defer",
+            "errorMessage": "结合今天紧绷、昨晚已磨砂的线索，把额外去角质放回架子。"
+          }
+        ],
+        "completion": {
+          "type": "allCardTargetsMatch",
+          "placements": {
+            "gentle": "keep",
+            "moist": "keep",
+            "pause": "keep",
+            "scrub": "defer",
+            "acid": "defer"
+          }
+        },
+        "confirmLabel": "今晚就这样",
+        "boundaries": [
+          "暂缓额外去角质是计划便签，不是可涂抹产品。",
+          "图解只高亮减少额外刺激，角质砖块数量不增减，不产生修复倒计时。"
+        ],
+        "authoringNotes": "操作 TRAY_KEEP：标题“今晚留下必要步骤”；左栏托盘“今晚安排”，右栏架子“今晚暂缓”。5张卡：温和清洁、按需保湿、暂缓额外去角质→左；追加磨砂、叠加酸类去角质→右。错误提示“结合今天紧绷、昨晚已磨砂的线索，把额外去角质放回架子。” 图解只高亮“减少额外刺激”文字，角质砖块数量不增减、不产生修复倒计时。确认“今晚就这样”。"
+      },
+      "completionFeedback": {
+        "text": "今天做对了：没有把角质当作敌人，也没有把刺痛当成效果。边界：游戏不判断紧绷的病因；持续不适应咨询皮肤科。",
+        "claimIds": [
+          "C02",
+          "C10",
+          "C11",
+          "C12"
+        ],
+        "sourceIds": [
+          "M02",
+          "M08",
+          "M09",
+          "M01",
+          "M03"
+        ]
+      },
+      "reward": {
+        "stampId": "S5",
+        "stampLabel": "有度护理",
+        "knowledgeId": "K5"
+      },
+      "diagramId": "D05",
+      "bridge": {
+        "speakerId": "linche",
+        "text": "临睡前，再整理最后一张便签。"
+      },
+      "nextSceneId": "S6",
+      "nextStage": "scene",
+      "claimIds": [
+        "C10",
+        "C02",
+        "C11",
+        "C12",
+        "C01",
+        "C03"
+      ],
+      "sourceIds": [
+        "M08",
+        "M02",
+        "M09",
+        "M01",
+        "M03"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "眼周，不急着抹掉生活痕迹",
+      "header": "22:30 · 今天快结束了",
+      "artAssetId": "B04",
+      "portraitIds": [
+        "P01_avatar",
+        "P02_avatar"
+      ],
+      "musicId": "A_bgm_home",
+      "intro": {
+        "id": "S6.intro",
+        "speakerId": "linche",
+        "text": "笑起来眼角有纹，眼下也有阴影。需要一瓶能全部搞定的东西吗？"
+      },
+      "observations": [
+        {
+          "id": "S6.o1",
+          "label": "眼周示意",
+          "text": "眼周护理要轻柔。保湿可让部分细纹不那么明显，不等于消除所有眼角纹。",
+          "claimIds": [
+            "C11",
+            "C13"
+          ],
+          "sourceIds": [
+            "M09",
+            "M01"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S6.o2",
+          "label": "昨夜便签",
+          "text": "休息不足可能让已有的眼下阴影更明显，但不能据此判断所有黑眼圈都来自熬夜。",
+          "claimIds": [
+            "C14"
+          ],
+          "sourceIds": [
+            "M10"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        },
+        {
+          "id": "S6.o3",
+          "label": "向导消息",
+          "text": "眼下颜色与阴影可能有多种原因。仅凭这张图不能分型，也不预测某瓶产品一定有效。",
+          "claimIds": [
+            "C14"
+          ],
+          "sourceIds": [
+            "M10"
+          ],
+          "hotspotBinding": "artManifestOrMessageBadge",
+          "alsoInTextList": true
+        }
+      ],
+      "minObservations": 2,
+      "question": "今晚想留下怎样的眼周计划？",
+      "choices": [
+        {
+          "id": "S6.A",
+          "text": "轻柔护理、合理休息，接受效果有边界。",
+          "appropriate": true,
+          "feedback": "照顾眼周，也给预期留出空间。不必为了正常纹理责备自己。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "今天结束了，不需要把自己也改成一张空白图。"
+          },
+          "claimIds": [
+            "C13",
+            "C14"
+          ],
+          "sourceIds": [
+            "M01",
+            "M10"
+          ],
+          "hintObservationId": null,
+          "nextOnFeedback": "action"
+        },
+        {
+          "id": "S6.B",
+          "text": "用力揉眼，把眼下阴影揉开。",
+          "appropriate": false,
+          "feedback": "揉眼可能与眼下颜色问题有关，也会拉扯眼周；把动作放轻。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "这个办法该从清单里删掉。"
+          },
+          "claimIds": [
+            "C13",
+            "C14"
+          ],
+          "sourceIds": [
+            "M01",
+            "M10"
+          ],
+          "hintObservationId": "S6.o3",
+          "nextOnFeedback": "decision"
+        },
+        {
+          "id": "S6.C",
+          "text": "眼霜一定能一夜去掉眼角纹和所有黑眼圈。",
+          "appropriate": false,
+          "feedback": "不能保证。部分细纹的外观可能因保湿改善；黑眼圈原因多，不能许诺一瓶或一晚解决。",
+          "characterReply": {
+            "speakerId": "linche",
+            "text": "我需要的是可靠计划，不是保证书。"
+          },
+          "claimIds": [
+            "C11",
+            "C14"
+          ],
+          "sourceIds": [
+            "M09",
+            "M10"
+          ],
+          "hintObservationId": "S6.o2",
+          "nextOnFeedback": "decision"
+        }
+      ],
+      "appropriateChoiceId": "S6.A",
+      "action": {
+        "inputModes": [
+          "tapCardThenTapTarget",
+          "dragAndDrop",
+          "keyboard"
+        ],
+        "wrongPlacement": "returnToCardRack",
+        "allowUndo": true,
+        "penalty": 0,
+        "firstAttemptStatistics": false,
+        "confirmationDisabledUntilComplete": true,
+        "incompleteMessage": "还有位置没整理好，继续试试。",
+        "changedMessage": "方案已调整。这里展示步骤，不预测真实护理效果。",
+        "id": "S6.action",
+        "kind": "sort",
+        "mode": "twoGroups",
+        "title": "留下可做的，放下保证书",
+        "instruction": "把4张便签区分为小行动和不作保证的结果。",
+        "targets": [
+          {
+            "id": "actions",
+            "label": "可做的小行动"
+          },
+          {
+            "id": "noGuarantee",
+            "label": "不作这样的保证"
+          }
+        ],
+        "cards": [
+          {
+            "id": "gentle",
+            "text": "轻柔使用适合自己的护理产品",
+            "claimIds": [
+              "C13"
+            ],
+            "targetId": "actions",
+            "errorMessage": "区分可做的行动和无法保证的结果。"
+          },
+          {
+            "id": "rest",
+            "text": "安排合理休息",
+            "claimIds": [
+              "C14"
+            ],
+            "targetId": "actions",
+            "errorMessage": "区分可做的行动和无法保证的结果。"
+          },
+          {
+            "id": "erase",
+            "text": "一夜消除所有眼角纹",
+            "claimIds": [
+              "C11"
+            ],
+            "targetId": "noGuarantee",
+            "errorMessage": "区分可做的行动和无法保证的结果。"
+          },
+          {
+            "id": "cure",
+            "text": "睡一晚必定治好所有黑眼圈",
+            "claimIds": [
+              "C14"
+            ],
+            "targetId": "noGuarantee",
+            "errorMessage": "区分可做的行动和无法保证的结果。"
+          }
+        ],
+        "completion": {
+          "type": "allCardTargetsMatch",
+          "placements": {
+            "gentle": "actions",
+            "rest": "actions",
+            "erase": "noGuarantee",
+            "cure": "noGuarantee"
+          }
+        },
+        "confirmLabel": "写好今晚的便签",
+        "boundaries": [
+          "不把待辨别的保证书当真实功效，不通过图片分型。"
+        ],
+        "authoringNotes": "操作 SORT：标题“留下可做的，放下保证书”；两栏“可做的小行动”“不作这样的保证”。4张卡：`gentle`“轻柔使用适合自己的护理产品”→左；`rest`“安排合理休息”→左；`erase`“一夜消除所有眼角纹”→右；`cure`“睡一晚必定治好所有黑眼圈”→右。错误提示：“区分可做的行动和无法保证的结果。” 确认“写好今晚的便签”。"
+      },
+      "completionFeedback": {
+        "text": "今天做对了：动作轻柔、预期合理。若只有一侧眼下变化并逐渐加重，应咨询医疗专业人员；长期困扰也可以请皮肤科评估。",
+        "claimIds": [
+          "C13",
+          "C14",
+          "C15"
+        ],
+        "sourceIds": [
+          "M01",
+          "M10"
+        ]
+      },
+      "reward": {
+        "stampId": "S6",
+        "stampLabel": "从容照护",
+        "knowledgeId": "K6"
+      },
+      "diagramId": "D06",
+      "bridge": null,
+      "nextSceneId": null,
+      "nextStage": "transfer",
+      "claimIds": [
+        "C11",
+        "C13",
+        "C14",
+        "C15"
+      ],
+      "sourceIds": [
+        "M09",
+        "M01",
+        "M10"
+      ]
+    }
+  ],
+  "transfer": {
+    "id": "F",
+    "title": "明天，也能自己作决定",
+    "intro": {
+      "speakerId": "shenzhixia",
+      "text": "最后换三个小情境。试试不靠记选项位置，也能作决定。"
+    },
+    "questions": [
+      {
+        "id": "F1",
+        "question": "明天朋友的脸很容易因香精产品不舒服。能直接照搬你的用品吗？",
+        "choices": [
+          {
+            "id": "F1.A",
+            "text": "可以，同年龄都一样。",
+            "appropriate": false,
+            "feedback": "年龄不能替代个人需要与耐受；别用年龄替朋友决定用品。",
+            "claimIds": [
+              "C03"
+            ],
+            "sourceIds": [
+              "M03"
+            ]
+          },
+          {
+            "id": "F1.B",
+            "text": "先看他的需要与耐受，再读标签。",
+            "appropriate": true,
+            "feedback": "把具体需要放在年龄前面，能把今天的办法用到新情境。",
+            "claimIds": [
+              "C03"
+            ],
+            "sourceIds": [
+              "M03"
+            ]
+          }
+        ],
+        "reviewKnowledgeIds": [
+          "K1"
+        ],
+        "appropriateChoiceId": "F1.B"
+      },
+      {
+        "id": "F2",
+        "question": "明天户外活动中，你提前出汗了，补涂计划怎么办？",
+        "choices": [
+          {
+            "id": "F2.A",
+            "text": "按标签及时补涂，不等原定间隔。",
+            "appropriate": true,
+            "feedback": "你记住了事件会改变安排，而不是只记一个时刻。",
+            "claimIds": [
+              "C08"
+            ],
+            "sourceIds": [
+              "M06"
+            ]
+          },
+          {
+            "id": "F2.B",
+            "text": "坚持等满两小时才处理。",
+            "appropriate": false,
+            "feedback": "出汗后的补涂需及时考虑，原定时间不是唯一依据。",
+            "claimIds": [
+              "C08"
+            ],
+            "sourceIds": [
+              "M06"
+            ]
+          }
+        ],
+        "reviewKnowledgeIds": [
+          "K4"
+        ],
+        "appropriateChoiceId": "F2.A"
+      },
+      {
+        "id": "F3",
+        "question": "朋友只想买一件能立刻永久关闭毛孔、抹平眼纹的产品。",
+        "choices": [
+          {
+            "id": "F3.A",
+            "text": "只要够贵，承诺就可靠。",
+            "appropriate": false,
+            "feedback": "价格不能证明这些保证成立。把夸张承诺和可执行护理分开。",
+            "claimIds": [
+              "C06",
+              "C11"
+            ],
+            "sourceIds": [
+              "M11",
+              "M12",
+              "M09"
+            ]
+          },
+          {
+            "id": "F3.B",
+            "text": "一起核对功效边界，先把基础护理做好。",
+            "appropriate": true,
+            "feedback": "你能识别过度承诺，也能给出可做的小行动。",
+            "claimIds": [
+              "C01",
+              "C06",
+              "C11"
+            ],
+            "sourceIds": [
+              "M01",
+              "M11",
+              "M12",
+              "M09"
+            ]
+          }
+        ],
+        "reviewKnowledgeIds": [
+          "K3",
+          "K6"
+        ],
+        "appropriateChoiceId": "F3.B"
+      }
+    ],
+    "recordFirstChoiceOnly": true,
+    "correctionRequiredBeforeNext": true,
+    "retryLabel": "再试一次",
+    "nextLabel": "下一题",
+    "newMedicalKnowledge": false
+  },
+  "ending": {
+    "artAssetId": "ENDING",
+    "musicId": "A_bgm_city",
+    "dialogues": [
+      {
+        "id": "E1",
+        "speakerId": "linche",
+        "text": "社区的展板装好了，我的护理清单也理顺了。原来不是步骤越多，才算认真。",
+        "claimIds": []
+      },
+      {
+        "id": "E2",
+        "speakerId": "shenzhixia",
+        "text": "观察今天的生活，选能做到的护理。明天有变化，也可以再调整。",
+        "claimIds": []
+      },
+      {
+        "id": "E3",
+        "speakerId": "linche",
+        "text": "谢谢。带着正常的纹理，过好自己的日子。",
+        "claimIds": []
+      }
+    ],
+    "continueButton": {
+      "id": "E4",
+      "text": "看看今天的收获"
+    },
+    "sharedAcrossAllResults": true
+  },
+  "knowledgeCards": [
+    {
+      "id": "K1",
+      "title": "清洁与保湿",
+      "body": "温水、温和洁面、指腹轻柔清洁，冲净后轻拍擦干。选择用品要看皮肤需要与个人耐受，保湿也可以按部位需要调整。",
+      "boundary": "年龄和性别不能替你决定用品；游戏不诊断肤质。",
+      "claimIds": [
+        "C01",
+        "C03"
+      ],
+      "sourceIds": [
+        "M01",
+        "M03"
+      ],
+      "returnLabel": "回到刚才",
+      "previewAllowed": true
+    },
+    {
+      "id": "K2",
+      "title": "剃须照护",
+      "body": "先湿润皮肤与毛发，再使用剃须润滑产品。顺着实际毛发生长方向刮，每刮一下冲洗刀头，避免拉紧皮肤。",
+      "boundary": "毛流方向因人因部位而异，图示不是每个人的方向图。",
+      "claimIds": [
+        "C04"
+      ],
+      "sourceIds": [
+        "M03"
+      ],
+      "returnLabel": "回到刚才",
+      "previewAllowed": true
+    },
+    {
+      "id": "K3",
+      "title": "与毛孔和平相处",
+      "body": "毛孔是正常结构，不必用力洗或挤压。温和清洁、不易堵塞毛孔等标签可作选择参考。",
+      "boundary": "标签不是个体效果保证，游戏不承诺永久缩小或关闭毛孔。",
+      "claimIds": [
+        "C05",
+        "C06"
+      ],
+      "sourceIds": [
+        "M04",
+        "M13",
+        "M11",
+        "M12"
+      ],
+      "returnLabel": "回到刚才",
+      "previewAllowed": true
+    },
+    {
+      "id": "K4",
+      "title": "户外防护",
+      "body": "可参考SPF30+、广谱UVA/UVB防护、耐水等信息，搭配遮阴和防护衣物。出门前约15分钟准备；户外通常约每2小时补涂，游泳或出汗后及时补涂。",
+      "boundary": "建议来自AAD基础科普；实际按正规产品中文标签和活动情况使用，耐水不等于永久有效。游戏不会在后台发补涂提醒。",
+      "claimIds": [
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "sourceIds": [
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "returnLabel": "回到刚才",
+      "previewAllowed": true
+    },
+    {
+      "id": "K5",
+      "title": "角质与分寸",
+      "body": "角质层参与屏障与水分保持，不必把它全部去掉。去角质不适合所有人；额外叠加、追求刺痛或过度摩擦都不是正确护理目标。",
+      "boundary": "若产品导致刺痛、灼热，应停用这类刺激产品；持续不适可咨询皮肤科。",
+      "claimIds": [
+        "C02",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "sourceIds": [
+        "M02",
+        "M08",
+        "M09",
+        "M01",
+        "M03"
+      ],
+      "returnLabel": "回到刚才",
+      "previewAllowed": true
+    },
+    {
+      "id": "K6",
+      "title": "眼周与合理预期",
+      "body": "眼周动作轻柔，保湿可让部分细纹不那么明显。黑眼圈与眼下阴影可能有多种原因，合理休息不等于保证全部消失。",
+      "boundary": "不凭图片分型；只有一侧眼下变化并逐渐加重时，应咨询医疗专业人员。",
+      "claimIds": [
+        "C11",
+        "C13",
+        "C14",
+        "C15"
+      ],
+      "sourceIds": [
+        "M09",
+        "M01",
+        "M10"
+      ],
+      "returnLabel": "回到刚才",
+      "previewAllowed": true
+    }
+  ],
+  "medicalClaims": [
+    {
+      "id": "C01",
+      "allowedCopy": "温和清洁，温水、指腹轻柔操作，避免摩擦，冲净后轻拍擦干",
+      "sourceIds": [
+        "M01"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101"
+      ],
+      "usedByDescription": "S1观察/选项反馈/操作/结语，S5合适方案，F3合适反馈，K1",
+      "limits": "不把“洗到紧绷”定义为干净；不设固定水温、每次时长或清洁力数值",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C02",
+      "allowedCopy": "去角质不适合所有人；不当或过度操作可能刺激；频率取决于个人需要和方法",
+      "sourceIds": [
+        "M02"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home"
+      ],
+      "usedByDescription": "S1.o2/误区纠正，S5观察/选项/操作/结语，K5",
+      "limits": "不把每天/每周某固定次数推荐给所有人，不教叠酸或浓度配方；不宣称所有人永远不能去角质",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C03",
+      "allowedCopy": "用品应考虑具体部位的需要、皮肤反应与个体耐受；个体可能同时有干燥和油光表现",
+      "sourceIds": [
+        "M03"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men"
+      ],
+      "usedByDescription": "S1.o1/o3/选项/结语，F1两种反馈，K1",
+      "limits": "游戏只给虚构角色的已知感受，不把玩家答题结果认定为某种肤质；“年龄不能替你决定用品”是避免过度推断的设计边界，不等于年龄与皮肤状态毫无关系",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C04",
+      "allowedCopy": "剃须前湿润皮肤与毛发，使用剃须润滑产品，顺实际毛流，每刮一下冲洗，避免拉紧皮肤",
+      "sourceIds": [
+        "M03"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men"
+      ],
+      "usedByDescription": "S2全部医学文字、方向图解D02、K2",
+      "limits": "不规定所有人的毛流方向；不让多刃/单刃成为普遍正确答案；不提供无来源更换频率与产品功效",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C05",
+      "allowedCopy": "毛孔是皮肤结构；温和清洁、不易堵塞毛孔标签可作参考；用力摩擦和挤压可刺激皮肤",
+      "sourceIds": [
+        "M04",
+        "M13"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-secrets/face/treat-large-pores",
+        "https://dermnetnz.org/topics/enlarged-pores"
+      ],
+      "usedByDescription": "S3.o2/o3、选项A与C反馈、分类与结语，K3",
+      "limits": "不做洁面后毛孔消失的动画，不把可见毛孔诊断成疾病，不把“不易堵塞”当100%适合所有人的保证",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C06",
+      "allowedCopy": "不承诺永久缩小/关闭毛孔，冷却也不能永久关住毛孔；价格不能证明夸张功效成立",
+      "sourceIds": [
+        "M11",
+        "M12"
+      ],
+      "sourceUrls": [
+        "https://health.clevelandclinic.org/how-to-shrink-pores",
+        "https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/selecting-anti-aging-products"
+      ],
+      "usedByDescription": "S3误区B/正确选项/分类/结语，F3，K3",
+      "limits": "不把热开冷关当生理事实；不扩写“任何治疗都绝无外观改善”，也不推荐冰敷或医美",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C07",
+      "allowedCopy": "本游戏用品的参考条件为SPF30+、广谱UVA/UVB、耐水；标签仍需结合真实产品说明",
+      "sourceIds": [
+        "M05"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/choosing-right-sunscreen"
+      ],
+      "usedByDescription": "S4.o2/选项B/结语，D04、K4",
+      "limits": "这些是AAD基础科普建议，不是中国标签法规说明；不把SPF换算小时或与PA作无依据换算，不写“耐水=防水”",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C08",
+      "allowedCopy": "出门前约15分钟准备防晒，覆盖未被衣物遮住的部位；户外通常约每2小时补涂，游泳或出汗后及时补涂，并遵循标签",
+      "sourceIds": [
+        "M06"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen"
+      ],
+      "usedByDescription": "S4全部时间节点与选项反馈、D04时间示意、F2、K4",
+      "limits": "2小时不是可以无视游泳/出汗的硬下限；不把游戏点按次数当用量；不加入未经核对的两指/每次泵数、统一到秒的成膜保证；真实标签和个体医嘱优先",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C09",
+      "allowedCopy": "遮阴、防护衣物与暴露部位防晒用品共同组成防护措施",
+      "sourceIds": [
+        "M07"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/media/stats-sunscreen"
+      ],
+      "usedByDescription": "S4.o3/选项/操作/结语，D04、K4",
+      "limits": "不把遮阴或单一用品描述为100%阻断所有紫外线，不显示虚构照射百分比",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C10",
+      "allowedCopy": "角质层是表皮最外层，参与屏障和水分保持；可用角质细胞与脂质的砖墙类比",
+      "sourceIds": [
+        "M08"
+      ],
+      "sourceUrls": [
+        "https://dermnetnz.org/topics/skin-barrier-function"
+      ],
+      "usedByDescription": "S5.o1/反馈，D05、K5",
+      "limits": "图解非检测结果；不教铲除整层角质，不画保湿后立即补齐砖块，不许诺某小时修复完毕",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C11",
+      "allowedCopy": "保湿可让部分细纹不那么明显；应按产品说明使用；刺痛/灼热不代表有效，应停用引起这些反应的普通护理产品",
+      "sourceIds": [
+        "M09"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/wrinkle-remedies"
+      ],
+      "usedByDescription": "S5.o3/误区B/结语，S6.o1/误区C，F3，K5/K6",
+      "limits": "不承诺所有眼角纹消失或一夜逆龄；原文对医生处方有例外，本游戏不讨论处方治疗，不替代医嘱；不把刺激反应当可忍耐的闯关代价",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C12",
+      "allowedCopy": "个体皮肤护理有持续疑问或反复问题，可以咨询皮肤科；游戏不诊断病因",
+      "sourceIds": [
+        "M01",
+        "M03"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+        "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men"
+      ],
+      "usedByDescription": "S2结语，S5观察/误区B/结语，K5，全局提示",
+      "limits": "本句是一般咨询建议；不是完整急诊分诊表，不规定几天后才能就医，也不暗示必须等到持续才可咨询",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C13",
+      "allowedCopy": "眼周涂抹要轻柔，避免过度拉扯",
+      "sourceIds": [
+        "M01"
+      ],
+      "sourceUrls": [
+        "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101"
+      ],
+      "usedByDescription": "S6.o1/正确反馈/误区B/结语，D06、K6",
+      "limits": "不设“用力按摩才吸收”小游戏；不承诺某种点按能排毒或揉散色素",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C14",
+      "allowedCopy": "眼下颜色和阴影原因多；揉眼、疲劳等可能有关；休息不足可能加重已有表现，但不能据此诊断所有黑眼圈",
+      "sourceIds": [
+        "M10"
+      ],
+      "sourceUrls": [
+        "https://www.mayoclinic.org/symptoms/dark-circles-under-eyes/basics/causes/sym-20050624"
+      ],
+      "usedByDescription": "S6.o2/o3/三种反馈/分类，D06、K6",
+      "limits": "不通过画面或选项分血管型/色素型，不称某瓶眼霜通治，不保证睡一晚消失，不把遗传或自然纹理当过错",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "id": "C15",
+      "allowedCopy": "仅一侧眼下变化并逐渐加重时，应咨询医疗专业人员；长期困扰也可请皮肤科评估",
+      "sourceIds": [
+        "M10"
+      ],
+      "sourceUrls": [
+        "https://www.mayoclinic.org/symptoms/dark-circles-under-eyes/basics/causes/sym-20050624"
+      ],
+      "usedByDescription": "S6结语，K6边界",
+      "limits": "不是“黑眼圈都很危险”；不在游戏里推断疾病，不推荐处方药或治疗",
+      "checkedAt": "2026-12-27"
+    }
+  ],
+  "sources": [
+    {
+      "id": "M01",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "Face washing 101",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "正文步骤1—6，特别是温水、指腹、避免摩擦、轻拍擦干与眼周动作"
+    },
+    {
+      "id": "M02",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "How to safely exfoliate at home",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "定义、不适用于所有人、方法和频率因人而异、避免过度；页面标注更新2026-02-06"
+    },
+    {
+      "id": "M03",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "Skin care tips for men",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "皮肤需要、标签、剃须步骤与方向、每刮一下冲洗、保湿、结尾个体化咨询"
+    },
+    {
+      "id": "M04",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "What can treat large facial pores?",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/face/treat-large-pores",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "non-comedogenic标签、温和清洁、摩擦和挤压可能刺激"
+    },
+    {
+      "id": "M05",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "How do I know if I'm using the right sunscreen?",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/choosing-right-sunscreen",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "Step 1：SPF30+、广谱UVA/UVB、耐水；Step 2个体需要"
+    },
+    {
+      "id": "M06",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "How to apply sunscreen",
+      "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "正文第2、4、5条：提前约15分钟、暴露部位、户外每2小时及游泳/出汗后补涂；页面标注更新2026-12-14"
+    },
+    {
+      "id": "M07",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "Sunscreen FAQs",
+      "url": "https://www.aad.org/media/stats-sunscreen",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "首段：遮阴、防护衣物、未覆盖部位使用防晒用品的组合"
+    },
+    {
+      "id": "M08",
+      "organization": "DermNet",
+      "title": "Skin barrier function",
+      "url": "https://dermnetnz.org/topics/skin-barrier-function",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "作者与编审信息、Skin as a barrier、Stratum corneum与砖墙类比；2021年3月"
+    },
+    {
+      "id": "M09",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "Wrinkle remedies",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/wrinkle-remedies",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "Moisturize、Use the product as directed、Stop using products that sting or burn三项；保湿与部分细纹外观，以及普通护理产品的刺激反应"
+    },
+    {
+      "id": "M10",
+      "organization": "Mayo Clinic（梅奥诊所）",
+      "title": "Dark circles under eyes",
+      "url": "https://www.mayoclinic.org/symptoms/dark-circles-under-eyes/basics/causes/sym-20050624",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "Causes、When to see a doctor、Self-care中休息不足的边界；页面标注2025-12-25"
+    },
+    {
+      "id": "M11",
+      "organization": "Cleveland Clinic（克利夫兰诊所）",
+      "title": "7 Ways To Minimize Pores",
+      "url": "https://health.clevelandclinic.org/how-to-shrink-pores",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "Can you reduce pore size?：不能永久缩小；冷却的短暂效果；页面标注2022-06-07"
+    },
+    {
+      "id": "M12",
+      "organization": "American Academy of Dermatology（美国皮肤病学会，AAD）",
+      "title": "How to select anti-aging skin care products",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/selecting-anti-aging-products",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "第5条合理预期、第6条效果不由昂贵程度保证"
+    },
+    {
+      "id": "M13",
+      "organization": "DermNet",
+      "title": "Enlarged pores",
+      "url": "https://dermnetnz.org/topics/enlarged-pores",
+      "checkedAt": "2026-12-27",
+      "reviewedSection": "What are enlarged pores?、Who gets enlarged pores?；作者为皮肤科医生、编辑审核信息可见；2017年3月"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "D01",
+      "kind": "steps",
+      "title": "温和清洁与按需保湿",
+      "nodes": [
+        "温水与温和洁面",
+        "冲净后轻拍擦干",
+        "按需要保湿"
+      ],
+      "claimIds": [
+        "C01",
+        "C03"
+      ],
+      "rules": [
+        "只表示步骤，不表现洗掉毛孔或即时疗效。"
+      ],
+      "label": "原理示意，非检测结果",
+      "production": "developerVectorUI",
+      "sourceIds": [
+        "M01",
+        "M03"
+      ]
+    },
+    {
+      "id": "D02",
+      "kind": "directionRegions",
+      "title": "看实际毛流，再选顺向",
+      "regions": [
+        {
+          "id": "regionA",
+          "hairDirection": "down",
+          "arrow": "↓"
+        },
+        {
+          "id": "regionB",
+          "hairDirection": "right",
+          "arrow": "→"
+        }
+      ],
+      "claimIds": [
+        "C04"
+      ],
+      "rules": [
+        "由程序确定性绘制箭头，不以原画毛流为答案。",
+        "两局部方向仅用于本示意，不代表所有人的方向图。"
+      ],
+      "label": "原理示意，非检测结果",
+      "production": "developerVectorUI",
+      "sourceIds": [
+        "M03"
+      ]
+    },
+    {
+      "id": "D03",
+      "kind": "labeledCards",
+      "title": "正常结构与标签边界",
+      "nodes": [
+        "毛孔是正常结构",
+        "温和清洁",
+        "标签是参考，不是个体效果保证"
+      ],
+      "claimIds": [
+        "C05",
+        "C06"
+      ],
+      "rules": [
+        "不用开关门动画，不做永久关闭或消失变化。"
+      ],
+      "label": "原理示意，非检测结果",
+      "production": "developerVectorUI",
+      "sourceIds": [
+        "M04",
+        "M13",
+        "M11",
+        "M12"
+      ]
+    },
+    {
+      "id": "D04",
+      "kind": "timelineAndPlan",
+      "title": "把防护放进行程",
+      "nodes": [
+        "遮阴",
+        "防护衣物",
+        "按标签使用防晒用品"
+      ],
+      "times": [
+        "14:00",
+        "14:15",
+        "15:00",
+        "17:00"
+      ],
+      "claimIds": [
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "rules": [
+        "只有3个题目事件，14:15是第一个事件后的出发说明。",
+        "不用真实时间推进，不显示紫外线覆盖率或人体测量。"
+      ],
+      "label": "原理示意，非检测结果",
+      "production": "developerVectorUI",
+      "sourceIds": [
+        "M05",
+        "M06",
+        "M07"
+      ]
+    },
+    {
+      "id": "D05",
+      "kind": "staticBrickModel",
+      "title": "角质层与屏障的简化类比",
+      "nodes": [
+        "角质细胞",
+        "脂质",
+        "减少额外刺激"
+      ],
+      "claimIds": [
+        "C10"
+      ],
+      "rules": [
+        "静态砖墙类比，砖块数量不变化。",
+        "不显示一涂补齐、修复倒计时或屏障数值。"
+      ],
+      "label": "原理示意，非检测结果",
+      "production": "developerVectorUI",
+      "sourceIds": [
+        "M08"
+      ]
+    },
+    {
+      "id": "D06",
+      "kind": "parallelNotes",
+      "title": "眼周动作与合理预期",
+      "nodes": [
+        "动作轻柔",
+        "保湿可让部分细纹不那么明显",
+        "眼下颜色与阴影可能有多种原因"
+      ],
+      "claimIds": [
+        "C11",
+        "C13",
+        "C14"
+      ],
+      "rules": [
+        "不凭颜色或图片分型，不画全纹消失或眼下瞬间变白。"
+      ],
+      "label": "原理示意，非检测结果",
+      "production": "developerVectorUI",
+      "sourceIds": [
+        "M09",
+        "M01",
+        "M10"
+      ]
+    }
+  ],
+  "systemText": {
+    "UI.observe": {
+      "text": "先收集至少2条线索（{seen}/3）",
+      "buttons": [],
+      "authoringNotes": "“先收集至少2条线索（{seen}/3）”",
+      "claimIds": [],
+      "placeholders": [
+        "seen"
+      ]
+    },
+    "UI.decide": {
+      "text": "线索够了，选择方案",
+      "buttons": [],
+      "authoringNotes": "“线索够了，选择方案”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.choose": {
+      "text": "先点一个方案，再确认。",
+      "buttons": [],
+      "authoringNotes": "“先点一个方案，再确认。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.confirmChoice": {
+      "text": "就选这个",
+      "buttons": [],
+      "authoringNotes": "“就选这个”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.correct": {
+      "text": "调整方案",
+      "buttons": [],
+      "authoringNotes": "“调整方案”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.hint": {
+      "text": "想一想这条线索：{hint}",
+      "buttons": [],
+      "authoringNotes": "“想一想这条线索：{hint}”",
+      "claimIds": [],
+      "placeholders": [
+        "hint"
+      ]
+    },
+    "UI.assist": {
+      "text": "按提示调整",
+      "buttons": [],
+      "authoringNotes": "“按提示调整”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.checkAction": {
+      "text": "确认方案",
+      "buttons": [],
+      "authoringNotes": "“确认方案”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.actionIncomplete": {
+      "text": "还有位置没整理好，继续试试。",
+      "buttons": [],
+      "authoringNotes": "“还有位置没整理好，继续试试。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.actionChanged": {
+      "text": "方案已调整。这里展示步骤，不预测真实护理效果。",
+      "buttons": [],
+      "authoringNotes": "“方案已调整。这里展示步骤，不预测真实护理效果。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.feedbackNext": {
+      "text": "收下知识卡，继续今天",
+      "buttons": [],
+      "authoringNotes": "“收下知识卡，继续今天”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.source": {
+      "text": "依据与边界",
+      "buttons": [],
+      "authoringNotes": "“依据与边界”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.sourceExternal": {
+      "text": "查看来源原文（外部网站）",
+      "buttons": [],
+      "authoringNotes": "“查看来源原文（外部网站）”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.offlineSource": {
+      "text": "原文需要网络，本地知识卡仍可阅读。",
+      "buttons": [],
+      "authoringNotes": "“原文需要网络，本地知识卡仍可阅读。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.pause": {
+      "text": "暂停一下",
+      "buttons": [
+        "继续",
+        "知识手册",
+        "声音与显示",
+        "回到首页"
+      ],
+      "authoringNotes": "“暂停一下”；按钮“继续”“知识手册”“声音与显示”“回到首页”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.save": {
+      "text": "进度已保存在本机浏览器。",
+      "buttons": [],
+      "authoringNotes": "“进度已保存在本机浏览器。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.storageUnavailable": {
+      "text": "此浏览器暂时不能保存。仍可继续本次游玩，关闭后进度可能丢失。",
+      "buttons": [],
+      "authoringNotes": "“此浏览器暂时不能保存。仍可继续本次游玩，关闭后进度可能丢失。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.badSave": {
+      "text": "上次进度无法读取。已保留可读取的设置，你可以重新开始。",
+      "buttons": [],
+      "authoringNotes": "“上次进度无法读取。已保留可读取的设置，你可以重新开始。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.restart": {
+      "text": "再过一天会重置本轮任务和首选记录；已解锁知识卡与声音设置会保留。",
+      "buttons": [
+        "开始新的一天",
+        "先不重来"
+      ],
+      "authoringNotes": "“再过一天会重置本轮任务和首选记录；已解锁知识卡与声音设置会保留。”；按钮“开始新的一天”“先不重来”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.practice": {
+      "text": "章节再练：不改变当前主线进度与本轮结算。",
+      "buttons": [],
+      "authoringNotes": "“章节再练：不改变当前主线进度与本轮结算。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.practiceDone": {
+      "text": "再练完成。把这条习惯带回生活。",
+      "buttons": [
+        "返回刚才的位置"
+      ],
+      "authoringNotes": "“再练完成。把这条习惯带回生活。”；按钮“返回刚才的位置”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.audio": {
+      "text": "开启声音",
+      "buttons": [
+        "开启",
+        "保持静音"
+      ],
+      "authoringNotes": "“开启声音”；说明“也可以安静游玩，所有提示都有文字。”；按钮“开启”“保持静音”",
+      "claimIds": [],
+      "body": "也可以安静游玩，所有提示都有文字。",
+      "placeholders": []
+    },
+    "UI.settings": {
+      "text": "声音与显示",
+      "buttons": [
+        "恢复默认"
+      ],
+      "authoringNotes": "“背景音乐”“交互音效”“减少动态效果”“恢复默认”；默认音乐40%、音效50%、减少动态效果跟随设备系统偏好（若可用）。首次声音开启前实际静音。",
+      "claimIds": [],
+      "controls": [
+        {
+          "id": "musicVolume",
+          "label": "背景音乐",
+          "default": 0.4
+        },
+        {
+          "id": "sfxVolume",
+          "label": "交互音效",
+          "default": 0.5
+        },
+        {
+          "id": "reducedMotion",
+          "label": "减少动态效果",
+          "defaultPolicy": "followDevicePreference"
+        }
+      ],
+      "placeholders": []
+    },
+    "UI.assetError": {
+      "text": "这张画面暂时没加载成功。",
+      "buttons": [
+        "重新加载"
+      ],
+      "authoringNotes": "“这张画面暂时没加载成功。”；按钮“重新加载”；正文“你仍可通过文字线索继续。资源问题可稍后重试。”",
+      "claimIds": [],
+      "body": "你仍可通过文字线索继续。资源问题可稍后重试。",
+      "placeholders": []
+    },
+    "UI.loading": {
+      "text": "正在准备今天的场景……",
+      "buttons": [],
+      "authoringNotes": "“正在准备今天的场景……”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.noDiagnosis": {
+      "text": "这是生活护理常识，不提供诊断。需要个体化建议时可咨询皮肤科。",
+      "buttons": [],
+      "authoringNotes": "“这是生活护理常识，不提供诊断。需要个体化建议时可咨询皮肤科。”",
+      "claimIds": [
+        "C12"
+      ],
+      "placeholders": []
+    },
+    "UI.diagram": {
+      "text": "原理示意，非检测结果",
+      "buttons": [],
+      "authoringNotes": "“原理示意，非检测结果”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.masteryPreview": {
+      "text": "预习：完成对应任务可收集印章。",
+      "buttons": [],
+      "authoringNotes": "“预习：完成对应任务可收集印章。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.leaveAction": {
+      "text": "整理进度已保留，下次从这里继续。",
+      "buttons": [],
+      "authoringNotes": "“整理进度已保留，下次从这里继续。”",
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.nextDialogue": {
+      "text": "下一句",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.transferRetry": {
+      "text": "再试一次",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.transferNext": {
+      "text": "下一题",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.undoCard": {
+      "text": "撤回这张卡",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.placed": {
+      "text": "已放入",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.completed": {
+      "text": "已完成",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.taskCount": {
+      "text": "任务 {completedScenes}/6",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": [
+        "completedScenes"
+      ]
+    },
+    "UI.observationList": {
+      "text": "线索列表",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.unclassifiedCount": {
+      "text": "未分类 {remaining} 张",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": [
+        "remaining"
+      ]
+    },
+    "UI.returnToPrevious": {
+      "text": "回到刚才",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.newRun": {
+      "text": "开始新的一天",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    },
+    "UI.summaryLearningRecord": {
+      "text": "本轮学习记录",
+      "buttons": [],
+      "claimIds": [],
+      "placeholders": []
+    }
+  },
+  "summary": {
+    "title": "今天的护理，有了自己的节奏",
+    "footnote": "这些记录只描述本轮学习，不代表皮肤状况或外貌。",
+    "stats": [
+      {
+        "id": "stamps",
+        "label": "护理印章",
+        "template": "护理印章 {stamps}/6",
+        "min": 0,
+        "max": 6
+      },
+      {
+        "id": "knowledge",
+        "label": "知识卡",
+        "template": "知识卡 {knowledge}/6",
+        "min": 0,
+        "max": 6
+      },
+      {
+        "id": "firstDecisions",
+        "label": "首选合适",
+        "template": "首选合适 {firstDecisions}/6",
+        "min": 0,
+        "max": 6
+      },
+      {
+        "id": "transferCorrect",
+        "label": "迁移应用",
+        "template": "迁移应用 {transferCorrect}/3",
+        "min": 0,
+        "max": 3
+      }
+    ],
+    "assessment": {
+      "inputs": [
+        "firstDecisions",
+        "transferCorrect"
+      ],
+      "aggregation": "sum",
+      "range": [
+        0,
+        9
+      ],
+      "displayAsBodyOrBeautyScore": false,
+      "bands": [
+        {
+          "id": "experienced",
+          "minInclusive": 0,
+          "maxInclusive": 4,
+          "text": "把误区变成了经验"
+        },
+        {
+          "id": "adjusting",
+          "minInclusive": 5,
+          "maxInclusive": 7,
+          "text": "会观察，也会调整"
+        },
+        {
+          "id": "clear",
+          "minInclusive": 8,
+          "maxInclusive": 9,
+          "text": "思路清楚，继续保持"
+        }
+      ]
+    },
+    "sceneOutcomeLabels": {
+      "firstAppropriate": "首选合适",
+      "corrected": "调整后完成"
+    },
+    "reviewSuggestions": {
+      "masteredCondition": {
+        "correctedScenesEmpty": true,
+        "transferCorrect": 3
+      },
+      "masteredText": "把清单留下，生活变了再调整。",
+      "otherText": "再练也没关系。可以从下方标出的知识卡开始。",
+      "sceneReviewMap": {
+        "S1": [
+          "K1"
+        ],
+        "S2": [
+          "K2"
+        ],
+        "S3": [
+          "K3"
+        ],
+        "S4": [
+          "K4"
+        ],
+        "S5": [
+          "K5"
+        ],
+        "S6": [
+          "K6"
+        ]
+      },
+      "transferReviewMap": {
+        "F1": [
+          "K1"
+        ],
+        "F2": [
+          "K4"
+        ],
+        "F3": [
+          "K3",
+          "K6"
+        ]
+      }
+    },
+    "buttons": [
+      {
+        "id": "review",
+        "text": "重看知识"
+      },
+      {
+        "id": "practice",
+        "text": "选一幕再练"
+      },
+      {
+        "id": "restart",
+        "text": "再过一天"
+      },
+      {
+        "id": "home",
+        "text": "返回首页"
+      }
+    ],
+    "statDefinitions": {
+      "stamps": {
+        "method": "distinctCompletedSceneCount",
+        "scope": "currentRun"
+      },
+      "knowledge": {
+        "method": "distinctRewardKnowledgeCount",
+        "scope": "currentRun"
+      },
+      "firstDecisions": {
+        "method": "appropriateFirstChoiceCount",
+        "scope": "currentRunScenes"
+      },
+      "transferCorrect": {
+        "method": "appropriateFirstChoiceCount",
+        "scope": "currentRunTransfer"
+      },
+      "correctedScenes": {
+        "method": "completedSceneIdsWithInappropriateFirstChoice",
+        "scope": "currentRun"
+      }
+    }
+  },
+  "interactionRules": {
+    "decisionQuestionLabel": "你想怎么做？",
+    "observeMinimum": 2,
+    "observationTotalPerScene": 3,
+    "choiceOrder": "asAuthored",
+    "firstDecisionLockedOnFirstSubmit": true,
+    "wrongDecisionExecutesCare": false,
+    "wrongDecisionReturnsTo": "decision",
+    "hintAfterWrongAttempts": 2,
+    "assistUsesExistingAppropriateChoice": true,
+    "retainObservationsOnCorrection": true,
+    "rewardAt": "explanationContinue",
+    "rewardDedupeKey": "sceneId",
+    "realClockProgression": false,
+    "timedFailure": false,
+    "allowKnowledgePreview": true,
+    "knowledgePreviewGrantsReward": false,
+    "overlays": [
+      "pause",
+      "knowledge",
+      "sources",
+      "settings"
+    ],
+    "overlaysPreserveStateAndFocus": true,
+    "sourceLinksExternal": true,
+    "sourceBodyAvailableLocally": true,
+    "claimReferenceSemantics": "不合适选项与待分类误区卡的主张引用用于纠正依据，不表示权威来源认可错误说法；medicalClaims.allowedCopy和limits定义允许结论。",
+    "transferIntroRenderCount": 1
+  },
+  "progressRules": {
+    "saveScope": "currentBrowserAndDevice",
+    "saveAfter": [
+      "observation",
+      "decisionSubmit",
+      "validAction",
+      "explanationComplete",
+      "transferSubmit"
+    ],
+    "resumeAtStableState": true,
+    "completionAndRewardAtomic": true,
+    "practiceWritesMainRun": false,
+    "practiceGrantsMainRunRewards": false,
+    "practiceReturnToOriginalPosition": true,
+    "practiceAllowedSceneIds": "completedScenesOrCurrentAvailableScene",
+    "restartRequiresConfirmation": true,
+    "restartClears": [
+      "currentRun",
+      "firstChoices",
+      "transferFirstChoices"
+    ],
+    "restartPreserves": [
+      "historicalUnlockedKnowledge",
+      "settings",
+      "lastSummary"
+    ],
+    "summaryKnowledgeCountScope": "currentRun",
+    "handbookKnowledgeScope": "historicalUnlockedKnowledge",
+    "badSavePolicy": "restoreOnlyValidatedSettingsAndKnowledgeThenResetRun",
+    "storageFailurePolicy": "notifyOnceAndContinueInMemory",
+    "collectHealthData": false
+  },
+  "settings": {
+    "audioEnabledDefault": false,
+    "musicVolumeDefault": 0.4,
+    "sfxVolumeDefault": 0.5,
+    "reducedMotionDefault": "followDevicePreference",
+    "audioRequiresUserGesture": true,
+    "audioPromptBlocking": false,
+    "pauseAudioInBackground": true,
+    "silentPlayComplete": true
+  },
+  "presentation": {
+    "sceneArtRatio": "3:2",
+    "coverRatio": "portrait",
+    "minimumViewportWidth": 320,
+    "maximumStageWidth": 480,
+    "bodyTextMinimumPx": 16,
+    "secondaryTextMinimumPx": 14,
+    "tapTargetMinimumPx": 44,
+    "tapEquivalentForDrag": true,
+    "keyboardEquivalent": true,
+    "avoidColorOnlyFeedback": true,
+    "textZoomPercent": 200,
+    "sceneArtIncludesCharacters": true,
+    "fullTransparentExpressionSetsRequired": false,
+    "artAssets": [
+      {
+        "id": "COVER",
+        "productionReferenceName": "cover.webp",
+        "usedBy": [
+          "home",
+          "opening"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "B01",
+        "productionReferenceName": "bathroom-morning.webp",
+        "usedBy": [
+          "S1",
+          "S2"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "B02",
+        "productionReferenceName": "community-studio.webp",
+        "usedBy": [
+          "S3"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "B03",
+        "productionReferenceName": "riverside-preparation.webp",
+        "usedBy": [
+          "S4"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "B01_evening",
+        "productionReferenceName": "bathroom-evening.webp",
+        "usedBy": [
+          "S5"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "B04",
+        "productionReferenceName": "evening-desk.webp",
+        "usedBy": [
+          "S6"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "ENDING",
+        "productionReferenceName": "ending-riverside.webp",
+        "usedBy": [
+          "ending",
+          "summary"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "P01_avatar",
+        "usedBy": [
+          "dialogue"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      },
+      {
+        "id": "P02_avatar",
+        "usedBy": [
+          "dialogue"
+        ],
+        "pathResolution": "actualArtManifest",
+        "handoffDocument": "docs/art/PRODUCTION_HANDOFF.md",
+        "drawFullPortraitOverScene": false
+      }
+    ],
+    "diagramsProducedByDeveloper": true,
+    "audioIds": [
+      "A_bgm_home",
+      "A_bgm_city",
+      "A_ui_tap",
+      "A_place",
+      "A_adjust",
+      "A_stamp",
+      "A_transition",
+      "A_finish"
+    ]
+  },
+  "medicalPolicy": {
+    "scope": "生活护理常识，不作肤质诊断、疾病诊断或处方推荐。",
+    "diagramLabel": "原理示意，非检测结果",
+    "sunscreenBoundary": "建议来自AAD基础科普，真实使用按正规产品中文标签；不冒充中国法规，不换算SPF/PA，不做剂量或后台提醒保证。",
+    "ingredientBoundary": "首版没有维A类、烟酰胺、果酸、水杨酸、咖啡因、维生素C等成分的功效或浓度推荐。“酸类去角质”仅作为叠加步骤的类别名称出现，不暗示任意成分必然有害；S5的暂缓决定基于该情境已有紧绷和昨晚磨砂。无香精、不易堵塞毛孔属于标签选择参考，不代表无风险认证。",
+    "visualAndCopyRules": "1. 医学主张出现于角色对白、选项反馈、图中文字、知识卡、结算建议和替代文本时，同样使用本表；不能在生成图上偷偷增加“祛黑眼圈100%”等词。\n2. 每张D01—D06图示必须写“原理示意，非检测结果”；中文标签由UI叠加，便于保持准确。不得直接挪用上述来源的受保护图像。\n3. 角色不同年龄仅作成年身份与生活情境。不能写“到了30岁必然毛孔大”“男人天生必须强清洁”；也不能把年龄完全排除出医学多因素背景。\n4. 可以展示普通纹理、笑纹和自然眼下阴影；不能将“护理前”画得丑陋恐怖，再把“护理后”变为无毛孔瓷肌。同一幕操作前后只改变计划、用品位置、表情或学习图标。\n5. 标签中凡新增防晒数字、时长、成分效果、适用部位或医疗提示，必须先给出新增来源并由Lead审核，再交开发，不由开发临场补写。",
+    "ageBoundary": "年龄只是成年身份与生活情境，不能机械决定肤质；也不宣称年龄与皮肤状态毫无关系。",
+    "limitsMustRemainVisible": [
+      "knowledgeCard.boundary",
+      "completionFeedback",
+      "sourceClaim.limits",
+      "diagram.label"
+    ],
+    "noAppearanceScore": true,
+    "noInstantBeforeAfterResults": true,
+    "notAnExpertSignoff": "没有临床试验、医学专家签字或产品效果验证声明。"
+  }
+}

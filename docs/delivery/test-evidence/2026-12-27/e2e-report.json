@@ -1,0 +1,422 @@
+{
+  "createdAt": "2026-12-27T09:53:20.088Z",
+  "environment": {
+    "chrome": "159.0.8154.108",
+    "playwrightCore": "1.66.1",
+    "node": "v22.13.0",
+    "baseUrl": "http://127.0.0.1:4273/",
+    "headless": true
+  },
+  "evidenceDir": "D:\\Code\\game_protect_skin_man\\docs\\delivery\\test-evidence\\2026-12-27",
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "R1",
+      "name": "主线全合适路线与完整结局",
+      "status": "PASS",
+      "details": {
+        "stats": {
+          "stamps": 6,
+          "knowledge": 6,
+          "firstDecisions": 6,
+          "transferCorrect": 3,
+          "total": 9,
+          "assessmentId": "clear",
+          "assessmentText": "思路清楚，继续保持",
+          "correctedScenes": [],
+          "currentKnowledgeIds": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6"
+          ],
+          "reviewKnowledgeIds": [],
+          "mastered": true,
+          "suggestionText": "把清单留下，生活变了再调整。"
+        },
+        "artRequests": [
+          "avatar-lin.webp",
+          "avatar-shen.webp",
+          "bathroom-evening.webp",
+          "bathroom-morning.webp",
+          "community-studio.webp",
+          "cover.webp",
+          "ending-riverside.webp",
+          "evening-desk.webp",
+          "riverside-preparation.webp"
+        ],
+        "imagesLoaded": 1,
+        "audio": "pending"
+      },
+      "error": null,
+      "durationMs": 8923
+    },
+    {
+      "id": "R2",
+      "name": "全部误区、纠错、辅助与低首选记录",
+      "status": "PASS",
+      "details": {
+        "stats": {
+          "stamps": 6,
+          "knowledge": 6,
+          "firstDecisions": 0,
+          "transferCorrect": 0,
+          "total": 0,
+          "assessmentId": "experienced",
+          "assessmentText": "把误区变成了经验",
+          "correctedScenes": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "currentKnowledgeIds": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6"
+          ],
+          "reviewKnowledgeIds": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6"
+          ],
+          "mastered": false,
+          "suggestionText": "再练也没关系。可以从下方标出的知识卡开始。"
+        },
+        "firstChoices": {
+          "S1": "S1.A",
+          "S2": "S2.B",
+          "S3": "S3.A",
+          "S4": "S4.A",
+          "S5": "S5.A",
+          "S6": "S6.B"
+        },
+        "transferFirst": {
+          "F1": "F1.A",
+          "F2": "F2.B",
+          "F3": "F3.A"
+        }
+      },
+      "error": null,
+      "durationMs": 10867
+    },
+    {
+      "id": "R3",
+      "name": "评语边界 4/5/7/8 与混合路线",
+      "status": "PASS",
+      "details": {
+        "cases": [
+          {
+            "sum": 4,
+            "band": "experienced",
+            "text": "把误区变成了经验",
+            "first": 2,
+            "transfer": 2
+          },
+          {
+            "sum": 5,
+            "band": "adjusting",
+            "text": "会观察，也会调整",
+            "first": 3,
+            "transfer": 2
+          },
+          {
+            "sum": 7,
+            "band": "adjusting",
+            "text": "会观察，也会调整",
+            "first": 4,
+            "transfer": 3
+          },
+          {
+            "sum": 8,
+            "band": "clear",
+            "text": "思路清楚，继续保持",
+            "first": 5,
+            "transfer": 3
+          }
+        ]
+      },
+      "error": null,
+      "durationMs": 30533
+    },
+    {
+      "id": "R4",
+      "name": "存档、覆盖层、刷新恢复、重玩与结局恢复",
+      "status": "PASS",
+      "details": {
+        "tokens": "S1/S2恢复, 覆盖层状态与滚动, S3/F2 纠错, S4 不自动推进, S6 奖励幂等, 结局/结算恢复, 重玩确认/保留"
+      },
+      "error": null,
+      "durationMs": 14278
+    },
+    {
+      "id": "R4-badsave",
+      "name": "坏档/坏版本/备份恢复",
+      "status": "PASS",
+      "details": {
+        "cases": [
+          "invalid-json: 重启入口可用",
+          "unknown-scene: 设置/知识保留，run 重置",
+          "future-version: 设置/知识保留，run 重置",
+          "bad-schema: 设置/知识保留",
+          "backup-recovery: 恢复最近有效快照"
+        ]
+      },
+      "error": null,
+      "durationMs": 4504
+    },
+    {
+      "id": "R5",
+      "name": "练习隔离、刷新恢复、退出与知识回看",
+      "status": "PASS",
+      "details": {
+        "practiceRestored": true,
+        "mainUntouched": true,
+        "previewNoReward": true,
+        "allowedScenes": "S1-S4（S5/S6 锁定）"
+      },
+      "error": null,
+      "durationMs": 6804
+    },
+    {
+      "id": "R6-layout",
+      "name": "320px/360/390/1440 布局、触区与字号",
+      "status": "PASS",
+      "details": {
+        "viewports": [
+          {
+            "viewport": "320x568",
+            "overflow": 0,
+            "touchTargets": ">=44px",
+            "text": ">=14px"
+          },
+          {
+            "viewport": "360x640",
+            "overflow": 0,
+            "touchTargets": ">=44px",
+            "text": ">=14px"
+          },
+          {
+            "viewport": "390x844",
+            "overflow": 0,
+            "touchTargets": ">=44px",
+            "text": ">=14px"
+          },
+          {
+            "viewport": "1440x900",
+            "overflow": 0,
+            "touchTargets": ">=44px",
+            "text": ">=14px"
+          }
+        ]
+      },
+      "error": null,
+      "durationMs": 12547
+    },
+    {
+      "id": "R6-keyboard",
+      "name": "仅键盘 Tab/Enter 通关",
+      "status": "PASS",
+      "details": {
+        "keyboardOnly": true,
+        "stats": {
+          "stamps": 6,
+          "knowledge": 6,
+          "firstDecisions": 6,
+          "transferCorrect": 3,
+          "total": 9,
+          "assessmentId": "clear",
+          "assessmentText": "思路清楚，继续保持",
+          "correctedScenes": [],
+          "currentKnowledgeIds": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6"
+          ],
+          "reviewKnowledgeIds": [],
+          "mastered": true,
+          "suggestionText": "把清单留下，生活变了再调整。"
+        },
+        "focusTraversal": "Tab/Enter 全程无鼠标"
+      },
+      "error": null,
+      "durationMs": 4701
+    },
+    {
+      "id": "R6-zoom",
+      "name": "200% 文本缩放可读可滚动",
+      "status": "PASS",
+      "details": {
+        "screensChecked": [
+          "首页",
+          "开场声音提示",
+          "S1观察",
+          "S1观察含线索详情",
+          "S1决策",
+          "S1反馈",
+          "S1操作",
+          "暂停",
+          "S1解释"
+        ],
+        "horizontalOverflow": 0,
+        "textScale": "200% (root 32px)"
+      },
+      "error": null,
+      "durationMs": 2429
+    },
+    {
+      "id": "R6-motion",
+      "name": "减少动态效果与设置默认",
+      "status": "PASS",
+      "details": {
+        "systemReduce": true,
+        "override": true,
+        "resetFollowsDevice": true
+      },
+      "error": null,
+      "durationMs": 1918
+    },
+    {
+      "id": "R6-orientation",
+      "name": "横竖屏切换不丢状态",
+      "status": "PASS",
+      "details": {
+        "orientationStateKept": true
+      },
+      "error": null,
+      "durationMs": 1714
+    },
+    {
+      "id": "R7-resources",
+      "name": "图片/封面/头像故障、重试与文字线索",
+      "status": "PASS",
+      "details": {
+        "imageFailureContinue": true,
+        "retryRecovered": "B01/COVER/P01_avatar",
+        "altTextVisible": true
+      },
+      "error": null,
+      "durationMs": 5240
+    },
+    {
+      "id": "R7-audio",
+      "name": "音频未接入降级、设置、手势解锁与后台暂停",
+      "status": "PASS",
+      "details": {
+        "pendingMessage": true,
+        "settingsPersist": true,
+        "gestureUnlock": true,
+        "backgroundPause": true,
+        "silentPath": true,
+        "audioRequests": 0
+      },
+      "error": null,
+      "durationMs": 3263
+    },
+    {
+      "id": "R7-storage",
+      "name": "禁用 localStorage 通知一次并通关",
+      "status": "PASS",
+      "details": {
+        "memoryComplete": true,
+        "noticeOnce": true,
+        "stats": {
+          "stamps": 6,
+          "knowledge": 6,
+          "firstDecisions": 6,
+          "transferCorrect": 3,
+          "total": 9,
+          "assessmentId": "clear",
+          "assessmentText": "思路清楚，继续保持",
+          "correctedScenes": [],
+          "currentKnowledgeIds": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6"
+          ],
+          "reviewKnowledgeIds": [],
+          "mastered": true,
+          "suggestionText": "把清单留下，生活变了再调整。"
+        }
+      },
+      "error": null,
+      "durationMs": 7025
+    },
+    {
+      "id": "R7-touch",
+      "name": "触摸双击/重复点按幂等",
+      "status": "PASS",
+      "details": {
+        "touchDoubleTapGuarded": true,
+        "stampsAfterDoubleTap": 1,
+        "phase": "SCENE_COMPLETE"
+      },
+      "error": null,
+      "durationMs": 7084
+    },
+    {
+      "id": "R7-offline",
+      "name": "离线本地知识可读与来源说明",
+      "status": "PASS",
+      "details": {
+        "localKnowledgeReadable": true,
+        "offlineNoteShown": true,
+        "sourceUrlKept": true
+      },
+      "error": null,
+      "durationMs": 1506
+    },
+    {
+      "id": "R8-assets",
+      "name": "素材/内容/构建完整性（音频跳过如实记录）",
+      "status": "PASS",
+      "details": {
+        "validation": "0 errors",
+        "artCount": 9,
+        "artBytes": 2723528,
+        "audioStatus": "pending-user-skipped",
+        "audioAvailableCount": 0,
+        "dist": [
+          "avatar-lin.webp",
+          "avatar-shen.webp",
+          "bathroom-evening.webp",
+          "bathroom-morning.webp",
+          "community-studio.webp",
+          "cover.webp",
+          "ending-riverside.webp",
+          "evening-desk.webp",
+          "riverside-preparation.webp"
+        ],
+        "contentSha": "c8228e70be91bb56e2105be1014abfb50333e96bc8ec7a7d29551e04787ec55f",
+        "manual": "画面美感/医学逐条人工复核与 Lead 亲自跑通见 docs/delivery 说明；音乐按用户要求未接入，不宣称音频完成"
+      },
+      "error": null,
+      "durationMs": 9
+    }
+  ],
+  "notes": [
+    "音乐/音效暂未接入（用户要求先跳过）：2 BGM + 6 音效不存在；未伪造、未程序合成；运行时安静降级为无声，界面明确提示；音频管理器保留 8 个稳定 ID 与未来接入位。",
+    "真实图片 9 项来自 v2 吉卜力手绘动画版；D01—D06、图标与印章为自制矢量 UI。",
+    "人工视觉/听觉/触摸手感与 Lead 亲自验收仍需按 docs/delivery 文档执行；音乐未接入，不宣称音频完成。"
+  ]
+}

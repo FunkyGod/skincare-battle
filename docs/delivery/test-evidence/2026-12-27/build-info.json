@@ -1,0 +1,91 @@
+{
+  "name": "skincare-battle-h5",
+  "builtAt": "2026-12-27T09:46:51.214Z",
+  "contentVersion": "1.1",
+  "contentSha256": "c8228e70be91bb56e2105be1014abfb50333e96bc8ec7a7d29551e04787ec55f",
+  "artRevision": "v2-2026-12-27-1646",
+  "artStyle": "ghibli-hand-drawn-anime",
+  "audioRevision": "skipped-by-user-2026-12-27",
+  "audioStatus": "pending-user-skipped",
+  "audioSkippedByUser": true,
+  "audioAvailableCount": 0,
+  "audioExpectedIds": [
+    "A_bgm_home",
+    "A_bgm_city",
+    "A_ui_tap",
+    "A_place",
+    "A_adjust",
+    "A_stamp",
+    "A_transition",
+    "A_finish"
+  ],
+  "artCount": 9,
+  "artBytes": 2723528,
+  "assets": [
+    {
+      "id": "COVER",
+      "path": "assets/art/cover.webp",
+      "bytes": 362612,
+      "sha256": "ebbcc119ceb9dfd12b7b0217a1adf29df0ab7f561fbb3cff98bbd4d3b2d728a7"
+    },
+    {
+      "id": "B01",
+      "path": "assets/art/bathroom-morning.webp",
+      "bytes": 337294,
+      "sha256": "3f86e94e8fbe1839254aebbd36bb06c2a872bf52ea0a8aed83a650940e0bf3b8"
+    },
+    {
+      "id": "B02",
+      "path": "assets/art/community-studio.webp",
+      "bytes": 361516,
+      "sha256": "2a6d4b758330051d15ef0cb3674234061cd9de5131258919c581dd88ebf20a5b"
+    },
+    {
+      "id": "B03",
+      "path": "assets/art/riverside-preparation.webp",
+      "bytes": 312136,
+      "sha256": "3f4faf3df21f3327f9fd79788a462b998628a20c7699229b1ae6dc4327d788c3"
+    },
+    {
+      "id": "B01_evening",
+      "path": "assets/art/bathroom-evening.webp",
+      "bytes": 349714,
+      "sha256": "27e4b2a59409db5a4b535b9e7078d4647f2d6d83732e5099a4ea6943bf732d8e"
+    },
+    {
+      "id": "B04",
+      "path": "assets/art/evening-desk.webp",
+      "bytes": 302290,
+      "sha256": "76b765f95e81f8ab3865bc5c402347bd13a5e98e974d07ee1f3554f3acf07199"
+    },
+    {
+      "id": "ENDING",
+      "path": "assets/art/ending-riverside.webp",
+      "bytes": 342804,
+      "sha256": "47719b3ba1076a374d74f2a7e065909d36583bd5ef103fe8960590d746822305"
+    },
+    {
+      "id": "P01_avatar",
+      "path": "assets/art/avatar-lin.webp",
+      "bytes": 167984,
+      "sha256": "0876e23b0c18fc15009d9f5c85319b7c3b7db54ca9b2af48c8edf9580459dc7a"
+    },
+    {
+      "id": "P02_avatar",
+      "path": "assets/art/avatar-shen.webp",
+      "bytes": 187178,
+      "sha256": "71a97214259f1795ec6eed32b698a30856ac3f76799e6d9b5aab3fbe025ae6ba"
+    }
+  ],
+  "audio": [],
+  "validation": {
+    "errors": 0,
+    "warnings": []
+  },
+  "localServe": "node scripts/serve.mjs dist 4173  ->  http://127.0.0.1:4173/",
+  "notes": [
+    "静态 H5，无后端、无登录、无付费、无外部发布。",
+    "音乐/音效暂未接入（用户要求先跳过）：音频管理器保留 8 个稳定 ID 与接入位，运行时安静降级为无声，界面明确提示。",
+    "真实原画 9 项来自 v2 吉卜力手绘动画版清单；D01—D06 与图标/印章为自制矢量 UI。"
+  ]
+}
