@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-27T09:53:20.088Z",
+  "createdAt": "2026-12-27T13:03:24.907Z",
   "environment": {
     "chrome": "159.0.8154.108",
     "playwrightCore": "1.66.1",
@@ -55,7 +55,7 @@
         "audio": "pending"
       },
       "error": null,
-      "durationMs": 8923
+      "durationMs": 9434
     },
     {
       "id": "R2",
@@ -112,7 +112,7 @@
         }
       },
       "error": null,
-      "durationMs": 10867
+      "durationMs": 11456
     },
     {
       "id": "R3",
@@ -151,7 +151,7 @@
         ]
       },
       "error": null,
-      "durationMs": 30533
+      "durationMs": 31915
     },
     {
       "id": "R4",
@@ -161,7 +161,7 @@
         "tokens": "S1/S2恢复, 覆盖层状态与滚动, S3/F2 纠错, S4 不自动推进, S6 奖励幂等, 结局/结算恢复, 重玩确认/保留"
       },
       "error": null,
-      "durationMs": 14278
+      "durationMs": 14813
     },
     {
       "id": "R4-badsave",
@@ -177,7 +177,7 @@
         ]
       },
       "error": null,
-      "durationMs": 4504
+      "durationMs": 4536
     },
     {
       "id": "R5",
@@ -190,7 +190,7 @@
         "allowedScenes": "S1-S4（S5/S6 锁定）"
       },
       "error": null,
-      "durationMs": 6804
+      "durationMs": 7203
     },
     {
       "id": "R6-layout",
@@ -225,7 +225,7 @@
         ]
       },
       "error": null,
-      "durationMs": 12547
+      "durationMs": 12906
     },
     {
       "id": "R6-keyboard",
@@ -257,7 +257,7 @@
         "focusTraversal": "Tab/Enter 全程无鼠标"
       },
       "error": null,
-      "durationMs": 4701
+      "durationMs": 4683
     },
     {
       "id": "R6-zoom",
@@ -279,7 +279,7 @@
         "textScale": "200% (root 32px)"
       },
       "error": null,
-      "durationMs": 2429
+      "durationMs": 2546
     },
     {
       "id": "R6-motion",
@@ -291,7 +291,7 @@
         "resetFollowsDevice": true
       },
       "error": null,
-      "durationMs": 1918
+      "durationMs": 1960
     },
     {
       "id": "R6-orientation",
@@ -301,7 +301,7 @@
         "orientationStateKept": true
       },
       "error": null,
-      "durationMs": 1714
+      "durationMs": 1762
     },
     {
       "id": "R7-resources",
@@ -313,7 +313,7 @@
         "altTextVisible": true
       },
       "error": null,
-      "durationMs": 5240
+      "durationMs": 5355
     },
     {
       "id": "R7-audio",
@@ -328,7 +328,7 @@
         "audioRequests": 0
       },
       "error": null,
-      "durationMs": 3263
+      "durationMs": 3273
     },
     {
       "id": "R7-storage",
@@ -360,7 +360,7 @@
         }
       },
       "error": null,
-      "durationMs": 7025
+      "durationMs": 7254
     },
     {
       "id": "R7-touch",
@@ -372,7 +372,7 @@
         "phase": "SCENE_COMPLETE"
       },
       "error": null,
-      "durationMs": 7084
+      "durationMs": 7273
     },
     {
       "id": "R7-offline",
@@ -384,7 +384,7 @@
         "sourceUrlKept": true
       },
       "error": null,
-      "durationMs": 1506
+      "durationMs": 1510
     },
     {
       "id": "R8-assets",
@@ -411,7 +411,7 @@
         "manual": "画面美感/医学逐条人工复核与 Lead 亲自跑通见 docs/delivery 说明；音乐按用户要求未接入，不宣称音频完成"
       },
       "error": null,
-      "durationMs": 9
+      "durationMs": 10
     }
   ],
   "notes": [

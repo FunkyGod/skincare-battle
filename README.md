@@ -63,6 +63,14 @@ node tests/e2e.mjs          # 真实 Chrome 端到端 17/17（R1—R8）
 
 所有医学科普文案来自冻结的 `docs/design/content.json`，对应 15 条医学主张（C01—C15）与 13 个来源（M01—M13），详见 [docs/design/04_MEDICAL_SOURCES.md](docs/design/04_MEDICAL_SOURCES.md)。游戏不提供诊断、治疗、处方药、成分浓度或固定频率建议；不承诺永久缩毛孔、一夜祛纹或根治黑眼圈。来源机构页面中的图片、广告、医美或处方内容未被搬用。
 
+## 已发布入口
+
+- Cloudflare Pages：https://skinman.funkygod.vip
+- GitHub：https://github.com/FunkyGod/skincare-battle
+- TapTap Play：https://play.taptap.com/p/qsm2ze-hufu-dazuo-zhan
+- 抖音小站（已投稿审核中）：https://creator.douyin.com/doubridge/?task_id=7723919203526314788
+- 小红书小工具（审核中）与 TapTap 开发者平台（app 1221129，待发布额度）状态见 [docs/PUBLISHING.md](docs/PUBLISHING.md)。
+
 ## 许可
 
 代码与自制素材采用 [MIT License](LICENSE)。第三方来源仅引用机构名称、页面标题、链接与核对段落，不包含其图片或大段原文。美术素材由项目内 AI 辅助生成并逐张目检（生成记录见 `docs/art/`）。
