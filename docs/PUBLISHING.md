@@ -139,3 +139,9 @@
 - TapTap Play、Cloudflare Pages（skinman.funkygod.vip）、GitHub 均 HTTP 200。
 - TapTap 开发者平台：app `1221129` 版本 `V-20261227` 仍 `draft`「未发布」（商店页 404），先前因账号级首次发布额度（滚动 168 小时最多首次发布 10 款）被拒，待额度恢复后重提。
 - 小红书送审按用户授权直接提交，无需扫码确认。
+
+### 2026-12-28 18:00（北京时间）回查
+
+- 小红书小工具 appId `6b310596261c1b00159ecc15` 仍 status=2「已发布」；抖音小站 task `7723919203526314788` 仍已投稿。
+- TapTap 开发者平台 app `1221129` `V-20261227` 仍 `draft`「未发布」；18:00 再次 `submit-review` 仍被拒 422「发布额度不足：滚动 168 小时最多首次发布 10 款」，`log_id=4e84bbaa-0385-494d-88d3-bcd6d067f03f`（预检 passed、blockers=[]）。
+- TapTap Play、Cloudflare Pages、GitHub 均 HTTP 200。
