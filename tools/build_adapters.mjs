@@ -268,6 +268,273 @@ fs.mkdirSync(PLAT, { recursive: true });
 const stage = path.join(PLAT, 'stage', 'skincare-battle');
 copyDir(DIST, stage);
 fs.rmSync(path.join(stage, 'README.txt'), { force: true });
+
+// 仅 TapTap 开发者平台 H5 包：注入玩家主动点击的可选激励视频入口（每日额外科普小卡）。
+// 不修改主版本 src/dist，也不影响 TapTap Play / 小红书 / 抖音等其它平台包。
+// 官方依据：taptap-cli development docs ads / rewarded-video-ad / RewardedVideoAd
+// 与 `development template ad-manager`（H5 激励视频，单例，仅 onClose.isEnded===true 发奖）。
+const REWARDED_AD_JS = `/*
+ * 《护肤大作战》TapTap 开发者平台 H5 · 可选激励视频入口
+ * 仅在玩家主动点击时拉取/展示广告；完整观看（onClose res.isEnded === true）才发放当日额外科普小卡。
+ * 取消、加载/展示失败、无 SDK 一律友好降级，不阻断科普主线，不自动弹广告。
+ */
+(function () {
+  'use strict';
+  var AD_SPACE_ID = '1065042';
+  var STORE_KEY = 'skincare_battle_tap_ad_reward_v1';
+  var contentPromise = null;
+  var rewarded = null;
+  var showing = false;
+  var pending = null;
+
+  function todayKey() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function readClaim() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      if (v && v.date === todayKey() && typeof v.cardId === 'string') return v;
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  function writeClaim(cardId) {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify({ date: todayKey(), cardId: cardId })); } catch (e) { /* ignore */ }
+  }
+
+  function loadContent() {
+    if (!contentPromise) {
+      contentPromise = fetch('./data/content.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .catch(function () { contentPromise = null; return null; });
+    }
+    return contentPromise;
+  }
+
+  function pickCard(content) {
+    var cards = (content && Array.isArray(content.knowledgeCards)) ? content.knowledgeCards : [];
+    if (!cards.length) return null;
+    var seed = 0;
+    var key = todayKey();
+    for (var i = 0; i < key.length; i += 1) seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
+    return cards[seed % cards.length];
+  }
+
+  function hasSdk() {
+    return typeof window.tap !== 'undefined' && window.tap && typeof window.tap.createRewardedVideoAd === 'function';
+  }
+
+  function ensureAd() {
+    if (rewarded) return rewarded;
+    // 遵循官方模板：H5 激励视频单例；selected_space_id=1065042（竖屏）。
+    rewarded = window.tap.createRewardedVideoAd({ adUnitId: AD_SPACE_ID, orientation: 'portrait' });
+    if (typeof rewarded.onClose === 'function') {
+      rewarded.onClose(function (res) {
+        var cur = pending;
+        pending = null;
+        if (!cur) return;
+        if (res && res.isEnded === true) cur.resolve(true);
+        else cur.reject({ cancelled: true });
+      });
+    }
+    if (typeof rewarded.onError === 'function') {
+      rewarded.onError(function (err) {
+        var cur = pending;
+        pending = null;
+        if (cur) cur.reject(err || { errCode: 'unknown' });
+      });
+    }
+    return rewarded;
+  }
+
+  function playRewarded() {
+    if (showing) return Promise.resolve(false);
+    showing = true;
+    var ad = ensureAd();
+    var waitClose = new Promise(function (resolve, reject) {
+      pending = { resolve: resolve, reject: reject };
+    });
+    return Promise.resolve()
+      .then(function () { return ad.show(); })
+      .catch(function () {
+        return Promise.resolve().then(function () { return ad.load(); }).then(function () { return ad.show(); });
+      })
+      .then(function () { return waitClose; })
+      .catch(function (err) {
+        pending = null;
+        throw err;
+      })
+      .finally(function () { showing = false; });
+  }
+
+  var style = document.createElement('style');
+  style.id = 'tap-rewarded-ad-style';
+  style.textContent = [
+    '.tap-ad-entry{margin-top:10px;display:flex;flex-direction:column;gap:6px}',
+    '.tap-ad-entry .tap-ad-btn{width:100%;font-size:.9375rem;padding:10px 12px}',
+    '.tap-ad-note{margin:0;font-size:.8125rem;line-height:1.45;color:#3f321b;background:rgba(255,251,229,.9);border-radius:10px;padding:6px 10px}',
+    '.tap-ad-entry.is-busy .tap-ad-btn{opacity:.65}',
+    '.tap-ad-overlay{position:fixed;inset:0;z-index:9999;background:rgba(16,45,64,.72);display:flex;align-items:center;justify-content:center;padding:18px}',
+    '.tap-ad-card{width:100%;max-width:400px;max-height:82vh;overflow:auto;background:#fffbe5;color:#203347;border-radius:18px;padding:18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-family:inherit}',
+    '.tap-ad-card h2{margin:0 0 4px;font-size:1.0625rem}',
+    '.tap-ad-card .tap-ad-kicker{margin:0 0 12px;font-size:.8125rem;color:#5a6b7b}',
+    '.tap-ad-card h3{margin:0 0 8px;font-size:1rem}',
+    '.tap-ad-card p{margin:0 0 10px;font-size:.9375rem;line-height:1.6}',
+    '.tap-ad-card .tap-ad-boundary{font-size:.875rem;color:#5a6b7b}',
+    '.tap-ad-card .tap-ad-foot{font-size:.8125rem;color:#5a6b7b;margin-top:12px}',
+    '.tap-ad-card .btn{width:100%;margin-top:8px}',
+  ].join('');
+  function mountStyle() { if (!document.getElementById('tap-rewarded-ad-style')) document.head.appendChild(style); }
+
+  function getEntry() { return document.querySelector('[data-testid="tap-ad-entry"]'); }
+  function setNote(text, kind) {
+    var note = document.querySelector('[data-testid="tap-ad-note"]');
+    if (!note) return;
+    if (note.textContent !== text) note.textContent = text;
+    if (note.dataset.kind !== (kind || 'info')) note.dataset.kind = kind || 'info';
+  }
+  function refreshEntry() {
+    var btn = document.querySelector('[data-testid="tap-ad-button"]');
+    if (!btn) return;
+    var claim = readClaim();
+    var label = claim ? '查看今日额外科普小卡（已领取）' : '看激励视频 · 领今日额外科普小卡';
+    if (btn.textContent !== label) btn.textContent = label;
+    setNote(claim ? '今日免费小卡已领取，无需再次观看广告；主线科普始终可正常游玩。' : '自愿观看 · 完整观看后发放今日额外科普小卡；不看也能玩完整主线。', 'info');
+  }
+
+  function ensureEntry() {
+    var home = document.querySelector('[data-testid="home-screen"]');
+    if (!home) return;
+    var panel = home.querySelector('.home-panel');
+    if (!panel) return;
+    if (panel.querySelector('[data-testid="tap-ad-entry"]')) return;
+    var entry = document.createElement('div');
+    entry.className = 'tap-ad-entry';
+    entry.dataset.testid = 'tap-ad-entry';
+    entry.innerHTML = '<button type="button" class="btn btn-paper tap-ad-btn" data-testid="tap-ad-button">看激励视频 · 领今日额外科普小卡</button>' +
+      '<p class="tap-ad-note" data-testid="tap-ad-note" role="status">自愿观看 · 完整观看后发放今日额外科普小卡；不看也能玩完整主线。</p>';
+    var util = panel.querySelector('.home-util');
+    if (util) util.insertAdjacentElement('afterend', entry); else panel.appendChild(entry);
+    refreshEntry();
+  }
+
+  function closeOverlay() {
+    var el = document.querySelector('[data-testid="tap-ad-reward"]');
+    if (el) el.remove();
+  }
+
+  function showRewardCard(card) {
+    closeOverlay();
+    var wrap = document.createElement('div');
+    wrap.className = 'tap-ad-overlay';
+    wrap.dataset.testid = 'tap-ad-reward';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-label', '今日额外科普小卡');
+    var body = document.createElement('div');
+    var h2 = document.createElement('h2'); h2.textContent = '今日额外科普小卡';
+    var kicker = document.createElement('p'); kicker.className = 'tap-ad-kicker'; kicker.textContent = '完整观看激励视频后发放 · 每日一张 · 不影响主线';
+    body.appendChild(h2); body.appendChild(kicker);
+    if (card) {
+      var h3 = document.createElement('h3'); h3.textContent = card.title || '知识卡';
+      var p = document.createElement('p'); p.textContent = card.body || '';
+      var b = document.createElement('p'); b.className = 'tap-ad-boundary'; b.textContent = (card.boundary ? '边界：' + card.boundary : '');
+      body.appendChild(h3); body.appendChild(p); if (card.boundary) body.appendChild(b);
+    } else {
+      var miss = document.createElement('p'); miss.textContent = '小卡内容暂时无法加载，主线科普不受影响；可稍后重新进入首页查看。';
+      body.appendChild(miss);
+    }
+    var foot = document.createElement('p'); foot.className = 'tap-ad-foot'; foot.textContent = '内容来自游戏内已核对的知识卡，不改变医学结论与功效边界。';
+    body.appendChild(foot);
+    var cardEl = document.createElement('div'); cardEl.className = 'tap-ad-card'; cardEl.appendChild(body);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-primary'; btn.dataset.testid = 'tap-ad-close'; btn.textContent = '回到首页';
+    btn.addEventListener('click', closeOverlay);
+    cardEl.appendChild(btn);
+    wrap.appendChild(cardEl);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeOverlay(); });
+    document.body.appendChild(wrap);
+    btn.focus();
+  }
+
+  async function onClick() {
+    var entry = getEntry();
+    if (!entry || entry.classList.contains('is-busy')) return;
+    var claim = readClaim();
+    if (claim) {
+      var content = await loadContent();
+      var cards = (content && content.knowledgeCards) || [];
+      var card = cards.find(function (c) { return c.id === claim.cardId; }) || pickCard(content);
+      showRewardCard(card);
+      return;
+    }
+    if (!hasSdk()) {
+      setNote('当前环境暂不支持激励视频（未检测到 TapTap SDK）；本次不发奖，主线科普不受影响。', 'warn');
+      return;
+    }
+    entry.classList.add('is-busy');
+    var btn = entry.querySelector('[data-testid="tap-ad-button"]');
+    if (btn) btn.disabled = true;
+    setNote('正在加载激励视频广告…', 'info');
+    try {
+      var ended = await playRewarded();
+      if (!ended) throw { cancelled: true };
+      var content2 = await loadContent();
+      var picked = pickCard(content2);
+      if (picked) writeClaim(picked.id);
+      showRewardCard(picked);
+      if (picked) refreshEntry();
+    } catch (err) {
+      if (err && err.cancelled) {
+        setNote('你提前关闭了视频，本次未领取奖励；可随时再试，主线科普不受影响。', 'info');
+      } else {
+        var code = err ? Number(err.errCode !== undefined ? err.errCode : err.errno) : NaN;
+        setNote('暂未获取到合适的广告' + (isFinite(code) ? '（' + code + '）' : '') + '，本次未发奖，可稍后再试；主线科普不受影响。', 'warn');
+      }
+    } finally {
+      entry.classList.remove('is-busy');
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function boot() {
+    mountStyle();
+    ensureEntry();
+    var app = document.getElementById('app');
+    if (app) {
+      var obs = new MutationObserver(function () { ensureEntry(); });
+      obs.observe(app, { childList: true, subtree: true });
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-testid="tap-ad-button"]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      onClick();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeOverlay();
+    });
+    window.__tapRewardedAd = {
+      spaceId: AD_SPACE_ID,
+      hasSdk: hasSdk,
+      today: todayKey,
+      getClaim: readClaim,
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+`;
+write(path.join(stage, 'js', 'tap-rewarded-ad.js'), REWARDED_AD_JS);
+let stageHtml = fs.readFileSync(path.join(stage, 'index.html'), 'utf8');
+stageHtml = stageHtml.replace('</body>', '  <script src="./js/tap-rewarded-ad.js"></script>\n</body>');
+write(path.join(stage, 'index.html'), stageHtml);
+
 const zip = zipDir(path.join(PLAT, 'stage'), '');
 const out = path.join(PLAT, 'skincare-battle-h5.zip');
 write(out, zip);
