@@ -157,3 +157,8 @@
 - 本地验证（解压最终 H5 zip，`tools/verify_tap_ad.mjs` + `tools/verify_adapter.mjs`）：390×844 / 320×568 无 SDK 降级提示且不发奖、无横向溢出、0 控制台错误、0 外部请求；模拟广告失败（1004）与提前取消均不发奖；模拟完整观看 `isEnded=true` 发放当日小卡并写入本地 claim，再次点击/刷新后直接查看小卡且不再调用 `show`（create=1、初始 show=1、刷新后 show=0）；无 SDK 下主线可正常进入开场；`verify_adapter` 两视口完整主线 6 幕→结局→结算通过（stamps=6、errors=0、external=0）。证据：`publish/verify/taptap-platform-ad-verify.json`、`publish/verify/taptap-platform-verify.json`（不入 Git）。
 - 基线保护：`node scripts/validate.mjs` 通过（0 错误 0 警告，`docs/design/content.json` sha256 `c8228e70...e55f` 未变）；`node tests/e2e.mjs` 17/17 通过。变更文件仅 `tools/build_adapters.mjs`、新增 `tools/verify_tap_ad.mjs` 与 `docs/PUBLISHING.md`。
 - 线上现状：app `1221129` 仍 `draft`「未发布」，广告开关与广告代码仅进入草稿版本；未上线前不称广告已生效或有收益，待账号首次发布额度恢复后重提审核。
+
+
+### 2026-12-30 07:35（北京时间）回查
+
+- 《护肤大作战》TapTap 开发者平台 app 1221129 草稿 V-20261227（1609139，广告开关 true、代码入包、预检 passed）07:35 再次 submit-review 仍被额度 422 拒（log_id 6e33ddfd-6783-4a79-bb5f-e5bdc623d2d5）；其它平台无变化。
