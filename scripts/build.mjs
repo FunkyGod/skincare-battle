@@ -150,3 +150,19 @@ console.log(`  内容 ${content.contentVersion} · SHA-256 ${contentSha.slice(0,
 console.log(`  美术 ${copiedAssets.length} 项 · ${buildInfo.artBytes} 字节 · 清单 ${art.artRevision}`);
 console.log(`  音频 ${copiedAudio.length} 项（用户要求先跳过，无声降级；界面说明已启用）`);
 console.log(`  入口：node scripts/serve.mjs dist 4173  →  http://127.0.0.1:4173/`);
+
+// [adsense-google] Website-only Google AdSense + sitemap assets
+{
+  const __adsOut = path.resolve(process.cwd(), "dist");
+  fs.mkdirSync(__adsOut, { recursive: true });
+  fs.writeFileSync(path.join(__adsOut, 'ads.txt'), "google.com, pub-2318476626046237, DIRECT, f08c47fec0942fa0\n");
+  fs.writeFileSync(path.join(__adsOut, 'sitemap.xml'), "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://skinman.funkygod.vip/</loc></url>\n</urlset>\n");
+  const __adsIdx = path.join(__adsOut, 'index.html');
+  if (fs.existsSync(__adsIdx)) {
+    let __adsHtml = fs.readFileSync(__adsIdx, 'utf8');
+    if (!__adsHtml.includes('pub-2318476626046237')) {
+      __adsHtml = __adsHtml.replace(/<head([^>]*)>/i, '<head$1>\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2318476626046237" crossorigin="anonymous"></script>');
+      fs.writeFileSync(__adsIdx, __adsHtml);
+    }
+  }
+}
